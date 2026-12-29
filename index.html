@@ -1448,7 +1448,7 @@
       const n = state.keys.filter(k => k.room === r.id).length;
       $("roomName").textContent = state.currentRoom === "exit" ? "학교 출구" : r.name;
       $("scoreValue").textContent = `${state.score.toLocaleString()}점`;
-      $("keyLabel").textContent = `${i + 1}교실 · ${r.key}`;
+      $("keyLabel").textContent = `${r.name} · ${r.key}`;
       $("roomKeys").innerHTML = `${icon("key")}${n}/5개`;
       $("totalKeys").innerHTML = `${icon("key")}${state.keys.length}/25개`;
       $("progressValue").textContent = `${state.progress}%`;
