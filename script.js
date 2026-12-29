@@ -3890,3 +3890,961 @@
     init();
   }
 })();
+/* 두 번째 교실을 이미지 없는 가상 과학실로 구성 */
+(() => {
+  "use strict";
+
+  function installVirtualScienceLab() {
+    const map = document.getElementById("map");
+
+    if (
+      !map ||
+      document.getElementById("virtualScienceLab")
+    ) {
+      return;
+    }
+
+    const style = document.createElement("style");
+
+    style.id = "virtualScienceLabStyle";
+
+    style.textContent = `
+      #virtualScienceLab {
+        display: none;
+      }
+
+      /* 사진 대신 CSS로 만든 교실 바닥 */
+      #map.game-map.room-pedigree {
+        position: relative;
+
+        width: 100%;
+        max-width: 1440px;
+
+        height: clamp(
+          460px,
+          calc(100dvh - 170px),
+          760px
+        ) !important;
+
+        min-height: 460px !important;
+        aspect-ratio: auto !important;
+
+        margin: 0 auto !important;
+        padding: 0 !important;
+
+        overflow: hidden !important;
+
+        background-color: #e9e5d6 !important;
+
+        background-image:
+          linear-gradient(
+            rgba(255,255,255,.38) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            90deg,
+            rgba(255,255,255,.38) 1px,
+            transparent 1px
+          ) !important;
+
+        background-size: 38px 38px !important;
+        background-position: 0 0 !important;
+      }
+
+      /* 두 번째 교실의 기존 장식만 교체 */
+      #map.room-pedigree > .room-wall,
+      #map.room-pedigree > .blackboard,
+      #map.room-pedigree > .teacher-desk,
+      #map.room-pedigree > .bookshelf,
+      #map.room-pedigree > .computer,
+      #map.room-pedigree > .bulletin,
+      #map.room-pedigree > .gene-cards,
+      #map.room-pedigree > .student-desks {
+        display: none !important;
+      }
+
+      /* 가상 과학실 전체 */
+      #map.room-pedigree #virtualScienceLab {
+        display: block;
+
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+
+        border: 0;
+
+        box-shadow:
+          inset 0 22px 0 #c8cabc,
+          inset 14px 0 0 #c8cabc,
+          inset -14px 0 0 #c8cabc,
+          inset 0 -14px 0 #c8cabc;
+
+        pointer-events: none;
+
+        color: #4b5548;
+        font-family: inherit;
+        font-size: 14px;
+      }
+
+      #virtualScienceLab .vsl-object {
+        position: absolute;
+        box-sizing: border-box;
+      }
+
+      /* 창문 */
+      #virtualScienceLab .vsl-window {
+        left: 3%;
+        top: 5%;
+
+        width: 23%;
+        height: 15%;
+
+        border: 5px solid #c1b59e;
+        border-radius: 5px;
+
+        background:
+          repeating-linear-gradient(
+            90deg,
+            transparent 0 30%,
+            #eee7d6 30% 33%
+          ),
+          linear-gradient(
+            #dbe8e4,
+            #f8f0d9
+          );
+
+        box-shadow:
+          0 5px 0 #b0a28a,
+          12px 22px 35px rgba(248,219,158,.27);
+      }
+
+      #virtualScienceLab .vsl-window::after {
+        content: "";
+
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 47%;
+
+        height: 4px;
+        background: #eee7d6;
+      }
+
+      /* 칠판 */
+      #virtualScienceLab .vsl-board {
+        left: 33%;
+        top: 5%;
+
+        width: 44%;
+        height: 15%;
+
+        display: grid;
+        place-content: center;
+        text-align: center;
+        gap: 5px;
+
+        border: 6px solid #aa9068;
+        border-radius: 6px;
+
+        background: #526756;
+        color: #f2f2de;
+
+        box-shadow: 0 6px 0 #877455;
+      }
+
+      #virtualScienceLab .vsl-board strong {
+        font-size: 16px;
+      }
+
+      #virtualScienceLab .vsl-board span {
+        color: #e0e7d2;
+        letter-spacing: .12em;
+      }
+
+      /* 벽면 학습 자료 */
+      #virtualScienceLab .vsl-poster {
+        right: 5%;
+        top: 5%;
+
+        width: 12%;
+        height: 17%;
+
+        display: grid;
+        place-content: center;
+        text-align: center;
+        gap: 10px;
+
+        background: #faf5df;
+
+        border: 3px solid #baa889;
+        border-radius: 4px;
+
+        box-shadow: 0 4px 0 #b4ac97;
+      }
+
+      #virtualScienceLab .vsl-poster b {
+        font-size: 22px;
+        color: #798567;
+      }
+
+      /* 교구 수납장 */
+      #virtualScienceLab .vsl-cabinet {
+        left: 3%;
+        top: 27%;
+
+        width: 16%;
+        height: 37%;
+
+        border: 4px solid #acaa94;
+        border-radius: 6px;
+
+        background: #e3e5d7;
+
+        box-shadow:
+          6px 7px 0 #a3aa98,
+          8px 12px 10px rgba(76,72,49,.12);
+
+        text-align: center;
+      }
+
+      #virtualScienceLab .vsl-cabinet > span {
+        display: block;
+        padding: 7px 2px;
+        background: #f5f2e7;
+      }
+
+      #virtualScienceLab .vsl-shelves {
+        position: absolute;
+        inset: 39px 4px 6px;
+
+        display: grid;
+
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+
+        align-items: end;
+        justify-items: center;
+
+        gap: 8px 4px;
+        padding: 4px;
+
+        background:
+          linear-gradient(
+            transparent 48%,
+            #a7ae9b 48% 53%,
+            transparent 53%
+          );
+      }
+
+      /* 수납장 안의 실험 용기 */
+      #virtualScienceLab .vsl-bottle {
+        display: block;
+        position: relative;
+
+        width: 65%;
+        height: 53%;
+        min-height: 20px;
+
+        border: 2px solid #9aa99c;
+        border-radius: 5px 5px 4px 4px;
+
+        background:
+          linear-gradient(
+            transparent 50%,
+            #bbcbb8 50%
+          );
+
+        opacity: .95;
+      }
+
+      #virtualScienceLab .vsl-bottle::before {
+        content: "";
+
+        position: absolute;
+        left: 24%;
+        right: 24%;
+        top: -7px;
+
+        height: 7px;
+
+        border: 2px solid #9aa99c;
+        border-bottom: 0;
+
+        background: #dfe6d9;
+      }
+
+      /* 앞쪽 관찰 실험대 */
+      #virtualScienceLab .vsl-sinkbench {
+        left: 37%;
+        top: 24%;
+
+        width: 29%;
+        height: 12%;
+
+        border: 3px solid #b8bdad;
+        border-radius: 6px;
+
+        background: #faf9ef;
+
+        box-shadow:
+          0 8px 0 #b2b7a5,
+          0 12px 9px rgba(65,65,45,.12);
+      }
+
+      #virtualScienceLab .vsl-sinkbench > span {
+        position: absolute;
+        left: 6%;
+        bottom: 10%;
+      }
+
+      /* 실험대의 싱크대 */
+      #virtualScienceLab .vsl-sink {
+        position: absolute;
+        right: 10%;
+        top: 20%;
+
+        width: 29%;
+        height: 55%;
+
+        border: 4px solid #9ba79e;
+        border-radius: 8px;
+
+        background: #cad8cf;
+
+        box-shadow:
+          inset 0 3px 0 rgba(94,113,101,.18);
+      }
+
+      #virtualScienceLab .vsl-sink::before {
+        content: "";
+
+        position: absolute;
+        right: 17%;
+        top: -17px;
+
+        width: 15px;
+        height: 20px;
+
+        border: 5px solid #84938a;
+        border-bottom: 0;
+        border-radius: 12px 12px 0 0;
+      }
+
+      /* 모둠 실험대 네 개 */
+      #virtualScienceLab .vsl-table {
+        width: 25%;
+        height: 15%;
+      }
+
+      #virtualScienceLab .vsl-table-a {
+        left: 28%;
+        top: 43%;
+      }
+
+      #virtualScienceLab .vsl-table-b {
+        left: 64%;
+        top: 43%;
+      }
+
+      #virtualScienceLab .vsl-table-c {
+        left: 28%;
+        top: 69%;
+      }
+
+      #virtualScienceLab .vsl-table-d {
+        left: 64%;
+        top: 69%;
+      }
+
+      #virtualScienceLab .vsl-top {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+
+        border: 3px solid #b8bfae;
+        border-radius: 8px;
+
+        background: #fcfbf3;
+
+        box-shadow:
+          0 8px 0 #adb6a3,
+          0 13px 9px rgba(65,65,45,.12);
+      }
+
+      #virtualScienceLab .vsl-top > span {
+        position: absolute;
+
+        bottom: 5px;
+        left: 0;
+        right: 0;
+
+        text-align: center;
+        font-size: 14px;
+      }
+
+      /* 실험대 주변 의자 */
+      #virtualScienceLab .vsl-seat {
+        position: absolute;
+        z-index: 1;
+
+        width: 25%;
+        height: 16px;
+
+        background: #93a7a0;
+
+        border: 2px solid #7c9189;
+        border-radius: 5px;
+
+        box-shadow: 0 4px 0 #70857d;
+      }
+
+      #virtualScienceLab .vsl-seat.s1 {
+        left: 12%;
+        top: -16px;
+      }
+
+      #virtualScienceLab .vsl-seat.s2 {
+        right: 12%;
+        top: -16px;
+      }
+
+      #virtualScienceLab .vsl-seat.s3 {
+        left: 12%;
+        bottom: -23px;
+      }
+
+      #virtualScienceLab .vsl-seat.s4 {
+        right: 12%;
+        bottom: -23px;
+      }
+
+      /* 비커 등 실험 도구 */
+      #virtualScienceLab .vsl-glassware {
+        position: absolute;
+        left: 15%;
+        right: 15%;
+        top: 18%;
+
+        height: 43%;
+
+        display: flex;
+        align-items: end;
+        justify-content: space-around;
+        gap: 6px;
+      }
+
+      #virtualScienceLab .vsl-glassware i {
+        width: 24%;
+        height: 75%;
+
+        border: 2px solid #98a89a;
+        border-top-style: dashed;
+        border-radius: 0 0 5px 5px;
+
+        background:
+          linear-gradient(
+            transparent 50%,
+            #d3dfc8 50%
+          );
+      }
+
+      #virtualScienceLab .vsl-glassware i:nth-child(2) {
+        height: 100%;
+      }
+
+      /* CSS로 만든 현미경 */
+      #virtualScienceLab .vsl-microscope {
+        position: absolute;
+
+        width: 50px;
+        height: 50px;
+
+        top: 8%;
+        left: calc(50% - 25px);
+      }
+
+      #virtualScienceLab .vsl-microscope .base {
+        position: absolute;
+        bottom: 0;
+        left: 3px;
+
+        width: 42px;
+        height: 7px;
+
+        border-radius: 4px;
+        background: #6a8072;
+      }
+
+      #virtualScienceLab .vsl-microscope .arm {
+        position: absolute;
+        bottom: 6px;
+        right: 6px;
+
+        width: 25px;
+        height: 33px;
+
+        border: 7px solid #84978a;
+        border-left: 0;
+        border-bottom: 0;
+
+        border-radius: 0 15px 0 0;
+      }
+
+      #virtualScienceLab .vsl-microscope .tube {
+        position: absolute;
+        left: 10px;
+        top: 1px;
+
+        width: 12px;
+        height: 22px;
+
+        background: #526b60;
+        border-top: 5px solid #364d43;
+
+        transform: rotate(-30deg);
+      }
+
+      #virtualScienceLab .vsl-microscope .stage {
+        position: absolute;
+        left: 3px;
+        bottom: 17px;
+
+        width: 30px;
+        height: 5px;
+
+        background: #526b60;
+      }
+
+      /* 유전자 카드 */
+      #virtualScienceLab .vsl-cards {
+        position: absolute;
+        inset: 15% 10% 32%;
+
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      #virtualScienceLab .vsl-cards b {
+        display: grid;
+        place-items: center;
+
+        width: 29%;
+
+        border: 2px solid #bdab80;
+        border-radius: 5px;
+
+        background: #f4edd9;
+        color: #766846;
+      }
+
+      /* 관찰 기록지 */
+      #virtualScienceLab .vsl-paper {
+        position: absolute;
+        left: 22%;
+        right: 22%;
+        top: 12%;
+
+        height: 48%;
+
+        display: grid;
+        place-items: center;
+
+        border: 1px solid #b6b49e;
+
+        background: #f4f2e6;
+        color: #819176;
+
+        transform: rotate(-8deg);
+      }
+
+      /*
+        기존 문제 버튼을 사물 크기로 확장한다.
+        사물을 누르면 기존 문제가 그대로 열린다.
+      */
+
+      #map.room-pedigree #hotspots {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        pointer-events: none;
+      }
+
+      #map.room-pedigree #hotspots .hotspot {
+        position: absolute;
+
+        padding: 0 !important;
+        pointer-events: auto;
+
+        min-width: 44px;
+        min-height: 44px;
+
+        border:
+          2px solid rgba(159,131,76,.35) !important;
+
+        border-radius: 8px !important;
+        background: transparent !important;
+
+        color: #655230 !important;
+        box-shadow: none !important;
+
+        transform: none !important;
+        animation: none !important;
+      }
+
+      #map.room-pedigree #hotspots .hotspot::after {
+        content: "?";
+
+        position: absolute;
+        top: -12px;
+        right: -10px;
+
+        display: grid;
+        place-items: center;
+
+        width: 34px;
+        height: 34px;
+
+        border: 2px solid #a2864f;
+        border-radius: 50%;
+
+        background: #fff5d8;
+        color: #655230;
+
+        font-size: 20px;
+        font-weight: 800;
+
+        box-shadow:
+          0 0 0 4px rgba(219,192,128,.18);
+      }
+
+      #map.room-pedigree #hotspots .hotspot:hover,
+      #map.room-pedigree #hotspots .hotspot:focus-visible {
+        outline: 3px solid #a08b57 !important;
+        outline-offset: 3px;
+
+        background:
+          rgba(255,245,216,.14) !important;
+      }
+
+      #map.room-pedigree #hotspots .hotspot.completed {
+        border-color:
+          rgba(102,132,100,.4) !important;
+      }
+
+      #map.room-pedigree #hotspots .hotspot.completed::after {
+        content: "✓";
+
+        color: #546e50;
+        border-color: #819777;
+        background: #ecf1e3;
+
+        box-shadow: none;
+      }
+
+      /* 첫 번째 문제: 칠판 */
+
+      #map.room-pedigree #hotspots .hotspot:nth-child(1) {
+        left: 33% !important;
+        top: 5% !important;
+
+        width: 44% !important;
+        height: 15% !important;
+      }
+
+      /* 두 번째 문제: 관찰 실험대 */
+
+      #map.room-pedigree #hotspots .hotspot:nth-child(2) {
+        left: 37% !important;
+        top: 24% !important;
+
+        width: 29% !important;
+        height: 12% !important;
+      }
+
+      /* 세 번째 문제: 교구 수납장 */
+
+      #map.room-pedigree #hotspots .hotspot:nth-child(3) {
+        left: 3% !important;
+        top: 27% !important;
+
+        width: 16% !important;
+        height: 37% !important;
+      }
+
+      /* 네 번째 문제: 현미경 실험대 */
+
+      #map.room-pedigree #hotspots .hotspot:nth-child(4) {
+        left: 64% !important;
+        top: 43% !important;
+
+        width: 25% !important;
+        height: 15% !important;
+      }
+
+      /* 다섯 번째 문제: 유전자 카드 실험대 */
+
+      #map.room-pedigree #hotspots .hotspot:nth-child(5) {
+        left: 28% !important;
+        top: 69% !important;
+
+        width: 25% !important;
+        height: 15% !important;
+      }
+
+      /* 출입문 */
+
+      #map.room-pedigree #door {
+        z-index: 8;
+
+        right: 0 !important;
+        bottom: 5% !important;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        width: 66px !important;
+        height: 110px !important;
+
+        min-height: 0;
+        padding: 5px;
+
+        border: 5px solid #80613f;
+        border-radius: 7px 0 0 7px;
+
+        color: #fff4dc;
+        background: #aa8557;
+
+        font-size: 14px;
+
+        box-shadow: -5px 4px 0 #c1b08f;
+      }
+
+      #map.room-pedigree #door .door-label {
+        display: block;
+      }
+
+      #map.room-pedigree #door .lock {
+        display: block;
+        margin: 6px 0 0;
+      }
+
+      #map.room-pedigree #door.available {
+        box-shadow:
+          -5px 4px 0 #c1b08f,
+          0 0 0 5px rgba(210,185,116,.35);
+
+        animation: none;
+      }
+
+      #map.room-pedigree #door.open {
+        transform:
+          perspective(220px) rotateY(-60deg) !important;
+
+        opacity: 1 !important;
+      }
+
+      /* 스마트폰 */
+
+      @media (max-width: 560px) {
+        #map.game-map.room-pedigree {
+          height: 520px !important;
+          min-height: 520px !important;
+        }
+
+        #map.room-pedigree #virtualScienceLab {
+          box-shadow:
+            inset 0 16px 0 #c8cabc,
+            inset 8px 0 0 #c8cabc,
+            inset -8px 0 0 #c8cabc,
+            inset 0 -8px 0 #c8cabc;
+
+          font-size: 12px;
+        }
+
+        #virtualScienceLab .vsl-board {
+          border-width: 4px;
+        }
+
+        #virtualScienceLab .vsl-board strong {
+          font-size: 14px;
+        }
+
+        #virtualScienceLab .vsl-board span {
+          font-size: 12px;
+          letter-spacing: 0;
+        }
+
+        #virtualScienceLab .vsl-poster {
+          font-size: 12px;
+        }
+
+        #virtualScienceLab .vsl-top > span {
+          font-size: 12px;
+        }
+
+        #virtualScienceLab .vsl-sinkbench > span {
+          left: 4%;
+          font-size: 12px;
+        }
+
+        #virtualScienceLab .vsl-microscope {
+          transform: scale(.8);
+          transform-origin: center top;
+        }
+
+        #map.room-pedigree #hotspots .hotspot::after {
+          width: 30px;
+          height: 30px;
+
+          top: -10px;
+          right: -7px;
+
+          font-size: 18px;
+        }
+
+        #map.room-pedigree #door {
+          width: 48px !important;
+          height: 92px !important;
+
+          padding: 3px;
+          border-width: 3px;
+          font-size: 12px;
+        }
+      }
+    `;
+
+    document.head.appendChild(style);
+
+    const seats = `
+      <i class="vsl-seat s1"></i>
+      <i class="vsl-seat s2"></i>
+      <i class="vsl-seat s3"></i>
+      <i class="vsl-seat s4"></i>
+    `;
+
+    function table(name, contents, label) {
+      return `
+        <div
+          class="vsl-object vsl-table vsl-table-${name}"
+        >
+          ${seats}
+
+          <div class="vsl-top">
+            ${contents}
+            <span>${label}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    const scene = document.createElement("div");
+
+    scene.id = "virtualScienceLab";
+    scene.setAttribute("aria-hidden", "true");
+
+    scene.innerHTML = `
+      <div
+        class="vsl-object vsl-window"
+      ></div>
+
+      <div class="vsl-object vsl-board">
+        <strong>가계도 분석실</strong>
+        <span>가상 인물 · 유전 학습</span>
+      </div>
+
+      <div class="vsl-object vsl-poster">
+        <b>A · a</b>
+        <span>유전 자료</span>
+      </div>
+
+      <div class="vsl-object vsl-cabinet">
+        <span>교구 수납장</span>
+
+        <div class="vsl-shelves">
+          ${
+            '<i class="vsl-bottle"></i>'
+              .repeat(6)
+          }
+        </div>
+      </div>
+
+      <div class="vsl-object vsl-sinkbench">
+        <span>관찰 실험대</span>
+        <i class="vsl-sink"></i>
+      </div>
+
+      ${
+        table(
+          "a",
+          `
+            <div class="vsl-glassware">
+              <i></i>
+              <i></i>
+              <i></i>
+            </div>
+          `,
+          "실험 도구"
+        )
+      }
+
+      ${
+        table(
+          "b",
+          `
+            <div class="vsl-microscope">
+              <i class="base"></i>
+              <i class="arm"></i>
+              <i class="tube"></i>
+              <i class="stage"></i>
+            </div>
+          `,
+          "현미경"
+        )
+      }
+
+      ${
+        table(
+          "c",
+          `
+            <div class="vsl-cards">
+              <b>A</b>
+              <b>a</b>
+            </div>
+          `,
+          "유전자 카드"
+        )
+      }
+
+      ${
+        table(
+          "d",
+          `
+            <div class="vsl-paper">
+              □　○
+            </div>
+          `,
+          "관찰 기록"
+        )
+      }
+    `;
+
+    map.prepend(scene);
+  }
+
+  if (
+    document.readyState === "loading"
+  ) {
+    document.addEventListener(
+      "DOMContentLoaded",
+      installVirtualScienceLab,
+      {
+        once: true
+      }
+    );
+  } else {
+    installVirtualScienceLab();
+  }
+})();
