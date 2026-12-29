@@ -25,14 +25,8 @@
       --shadow:0 14px 40px #38372c18;
       --font:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
     }
-
     *{box-sizing:border-box}
-    body{
-      margin:0;
-      background:var(--bg);
-      color:var(--ink);
-      font:16px/1.65 var(--font);
-    }
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--font)}
     button,select,input{font:inherit}
     button{
       min-height:44px;
@@ -46,37 +40,19 @@
       cursor:pointer;
       transition:background .15s,transform .15s,box-shadow .15s;
     }
-    button:hover{
-      background:#eee9dd;
-      box-shadow:0 3px 10px #303b3c12;
-    }
+    button:hover{background:#eee9dd;box-shadow:0 3px 10px #303b3c12}
     button:active{transform:translateY(1px)}
-    button:disabled{
-      opacity:.5;
-      cursor:not-allowed;
-      box-shadow:none;
-    }
-    button.primary{
-      background:var(--teal);
-      border-color:var(--teal);
-      color:#fff;
-    }
+    button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+    button.primary{background:var(--teal);border-color:var(--teal);color:#fff}
     button.primary:hover{background:#285351}
     button.danger{color:var(--bad)}
-    button:focus-visible,
-    select:focus-visible,
-    input:focus-visible,
-    summary:focus-visible,
-    a:focus-visible{
+    button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{
       outline:3px solid #8b651f;
       outline-offset:4px;
     }
     [hidden]{display:none!important}
     h1,h2,h3,p{margin:0 0 12px}
-    h1{
-      font-size:clamp(24px,4vw,34px);
-      line-height:1.4;
-    }
+    h1{font-size:clamp(24px,4vw,34px);line-height:1.4}
     h2{font-size:23px;line-height:1.45}
     h3{font-size:18px}
     p:last-child{margin-bottom:0}
@@ -85,662 +61,273 @@
     ul{padding-left:24px}
     svg{max-width:100%;vertical-align:middle}
     .icon{
-      width:32px;
-      height:32px;
-      fill:none;
-      stroke:currentColor;
-      stroke-width:2;
-      stroke-linecap:round;
-      stroke-linejoin:round;
+      width:32px;height:32px;fill:none;stroke:currentColor;
+      stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
     }
     .sr-only{
-      position:absolute;
-      width:1px;
-      height:1px;
-      margin:-1px;
-      overflow:hidden;
-      clip:rect(0,0,0,0);
-      white-space:nowrap;
+      position:absolute;width:1px;height:1px;margin:-1px;
+      overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;
     }
-    .skip-link{
-      position:absolute;
-      top:-80px;
-      left:15px;
-      z-index:60;
-    }
+    .skip-link{position:absolute;top:-80px;left:15px;z-index:60}
     .skip-link:focus{top:15px}
-    .wrapper{
-      max-width:1220px;
-      margin:auto;
-      padding:22px;
-    }
-    .eyebrow{
-      font-size:14px;
-      letter-spacing:.06em;
-      color:var(--muted);
-      font-weight:700;
-    }
+    .wrapper{max-width:1220px;margin:auto;padding:22px}
+    .eyebrow{font-size:14px;letter-spacing:.06em;color:var(--muted);font-weight:700}
     .muted{color:var(--muted)}
-    .row{
-      display:flex;
-      align-items:center;
-      gap:10px;
-      flex-wrap:wrap;
-    }
+    .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
     .stack{display:grid;gap:15px}
     .actions{display:flex;gap:10px;flex-wrap:wrap}
     .actions>*{flex:1 1 130px}
     .notice{
-      padding:12px 16px;
-      border:1px solid #c6b58d;
-      border-radius:12px;
-      background:#faf0d5;
-      margin-bottom:16px;
+      padding:12px 16px;border:1px solid #c6b58d;border-radius:12px;
+      background:#faf0d5;margin-bottom:16px;
     }
     .pill{
-      display:inline-flex;
-      align-items:center;
-      gap:7px;
-      padding:5px 12px;
-      background:#eceade;
-      border:1px solid #d0cbbd;
-      border-radius:30px;
-      font-size:14px;
-      font-weight:650;
+      display:inline-flex;align-items:center;gap:7px;padding:5px 12px;
+      background:#eceade;border:1px solid #d0cbbd;border-radius:30px;
+      font-size:14px;font-weight:650;
     }
     .key-icon{width:22px;height:22px;flex:none}
 
-    /* 시작 화면 */
-    .start{
-      min-height:100dvh;
-      display:grid;
-      align-items:center;
-      padding:26px;
-    }
-    .start-inner{
-      position:relative;
-      max-width:1150px;
-      width:100%;
-      margin:auto;
-    }
+    .start{min-height:100dvh;display:grid;align-items:center;padding:26px}
+    .start-inner{position:relative;max-width:1150px;width:100%;margin:auto}
     .start .room{height:710px}
     .start-card{
-      position:absolute;
-      left:50%;
-      top:50%;
-      transform:translate(-50%,-50%);
-      width:min(490px,calc(100% - 32px));
-      padding:30px;
-      border:1px solid #fff8;
-      background:#fffdf8f5;
-      border-radius:22px;
-      box-shadow:0 24px 80px #373b3038;
-      backdrop-filter:blur(8px);
+      position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+      width:min(490px,calc(100% - 32px));padding:30px;
+      border:1px solid #fff8;background:#fffdf8f5;border-radius:22px;
+      box-shadow:0 24px 80px #373b3038;backdrop-filter:blur(8px);
     }
     .start-card>p{font-size:18px}
     .start-card .eyebrow{font-size:14px;margin-bottom:14px}
     .start-card .actions{margin-top:22px}
-    .start-tools{
-      display:flex;
-      gap:8px;
-      flex-wrap:wrap;
-      margin-top:12px;
-    }
+    .start-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
     .start-tools button{flex:1;font-size:14px;padding:9px}
-    .safe{
-      margin-top:18px!important;
-      font-size:14px!important;
-      color:var(--muted);
-    }
+    .safe{margin-top:18px!important;font-size:14px!important;color:var(--muted)}
 
-    /* 상태 표시 */
     .hud{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:16px;
-      flex-wrap:wrap;
-      padding:18px 0;
+      display:flex;align-items:center;justify-content:space-between;
+      gap:16px;flex-wrap:wrap;padding:18px 0;
     }
     .hud-title p{margin:0}
     .hud-title strong{font-size:22px;line-height:1.3}
     .hud-tools{display:flex;gap:8px}
     .stats{
-      display:grid;
-      grid-template-columns:1fr 1.3fr 1.2fr 1fr 1fr;
-      gap:10px;
-      margin-bottom:14px;
+      display:grid;grid-template-columns:1fr 1.3fr 1.2fr 1fr 1fr;
+      gap:10px;margin-bottom:14px;
     }
-    .stat{
-      padding:12px 15px;
-      border:1px solid var(--line);
-      border-radius:14px;
-      background:#fffaf0;
-    }
+    .stat{padding:12px 15px;border:1px solid var(--line);border-radius:14px;background:#fffaf0}
     .stat>span{display:block;color:var(--muted);font-size:14px}
-    .stat strong{
-      display:flex;
-      align-items:center;
-      gap:6px;
-      font-size:19px;
-    }
+    .stat strong{display:flex;align-items:center;gap:6px;font-size:19px}
     .stat small{font-size:13px}
-    .progress-track{
-      height:5px;
-      background:#d9d8c8;
-      border-radius:8px;
-      margin-top:8px;
-      overflow:hidden;
-    }
-    .progress-track>span{
-      height:100%;
-      display:block;
-      background:var(--teal);
-    }
+    .progress-track{height:5px;background:#d9d8c8;border-radius:8px;margin-top:8px;overflow:hidden}
+    .progress-track>span{height:100%;display:block;background:var(--teal)}
     .room-meta{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:12px;
-      flex-wrap:wrap;
-      margin-bottom:12px;
+      display:flex;justify-content:space-between;align-items:center;
+      gap:12px;flex-wrap:wrap;margin-bottom:12px;
     }
     .key-slots{display:flex;gap:4px}
     .key-slot{
-      width:29px;
-      height:29px;
-      display:grid;
-      place-items:center;
-      border:1px solid #b7b4a5;
-      border-radius:7px;
-      background:#e9e5da;
-      color:#777464;
+      width:29px;height:29px;display:grid;place-items:center;
+      border:1px solid #b7b4a5;border-radius:7px;background:#e9e5da;color:#777464;
     }
-    .key-slot.obtained{
-      background:#f5e4b5;
-      color:#725c2d;
-      border-color:#a28c53;
-    }
+    .key-slot.obtained{background:#f5e4b5;color:#725c2d;border-color:#a28c53}
     .map-help{
-      margin-top:13px;
-      display:flex;
-      justify-content:space-between;
-      gap:10px;
-      flex-wrap:wrap;
-      color:var(--muted);
-      font-size:14px;
+      margin-top:13px;display:flex;justify-content:space-between;
+      gap:10px;flex-wrap:wrap;color:var(--muted);font-size:14px;
     }
     .legend-dot{
-      display:inline-grid;
-      place-items:center;
-      width:22px;
-      height:22px;
-      border:1px solid #a38c55;
-      border-radius:50%;
-      background:#fff0c7;
-      color:#65512a;
-      font-weight:800;
+      display:inline-grid;place-items:center;width:22px;height:22px;
+      border:1px solid #a38c55;border-radius:50%;background:#fff0c7;
+      color:#65512a;font-weight:800;
     }
-    .legend-dot.done{
-      background:#e0eadc;
-      color:var(--good);
-      border-color:var(--good);
-    }
+    .legend-dot.done{background:#e0eadc;color:var(--good);border-color:var(--good)}
 
-    /* 사진 없이 만드는 가상 교실 */
     .room{
-      height:690px;
-      position:relative;
-      isolation:isolate;
-      overflow:hidden;
-      border:10px solid #a99d87;
-      border-top-width:12px;
-      border-radius:16px;
+      height:690px;position:relative;isolation:isolate;overflow:hidden;
+      border:10px solid #a99d87;border-top-width:12px;border-radius:16px;
       background:
-        repeating-linear-gradient(
-          0deg,
-          transparent 0 43px,
-          #ab977929 43px 45px
-        ),
-        repeating-linear-gradient(
-          90deg,
-          #e3d0b2 0 118px,
-          #bda484 118px 120px
-        );
+        repeating-linear-gradient(0deg,transparent 0 43px,#ab977929 43px 45px),
+        repeating-linear-gradient(90deg,#e3d0b2 0 118px,#bda484 118px 120px);
       box-shadow:var(--shadow),inset 0 15px 30px #5c52431c;
     }
     .room::before{
-      content:"";
-      position:absolute;
-      z-index:-1;
-      inset:0 0 auto;
-      height:27%;
-      background:linear-gradient(
-        #e5dfd1,
-        #f2edde 85%,
-        #b7ab94 85% 91%,
-        #9d927f 91%
-      );
+      content:"";position:absolute;z-index:-1;inset:0 0 auto;height:27%;
+      background:linear-gradient(#e5dfd1,#f2edde 85%,#b7ab94 85% 91%,#9d927f 91%);
       box-shadow:0 8px 14px #5c524315;
     }
     .room::after{
-      content:"";
-      position:absolute;
-      left:0;
-      top:12%;
-      width:70%;
-      height:87%;
-      z-index:-1;
+      content:"";position:absolute;left:0;top:12%;width:70%;height:87%;z-index:-1;
       background:linear-gradient(125deg,#ffefd78c,transparent 60%);
-      clip-path:polygon(0 0,25% 0,100% 100%,0 100%);
-      pointer-events:none;
+      clip-path:polygon(0 0,25% 0,100% 100%,0 100%);pointer-events:none;
     }
     .room.lab{
       background:
-        repeating-linear-gradient(
-          0deg,
-          transparent 0 49px,
-          #acb3a538 49px 51px
-        ),
-        repeating-linear-gradient(
-          90deg,
-          #e5e4d8 0 69px,
-          #bbc0b142 69px 71px
-        );
+        repeating-linear-gradient(0deg,transparent 0 49px,#acb3a538 49px 51px),
+        repeating-linear-gradient(90deg,#e5e4d8 0 69px,#bbc0b142 69px 71px);
     }
     .room.chromosome{background-color:#e5dfd0}
     .room.final-room{background-color:#e5d2b3}
     .furniture{position:absolute;pointer-events:none}
-
     .window{
-      left:3%;
-      top:3%;
-      width:25%;
-      height:19%;
-      border:6px solid #b7a78a;
+      left:3%;top:3%;width:25%;height:19%;border:6px solid #b7a78a;
       background:
-        repeating-linear-gradient(
-          90deg,
-          transparent 0 31%,
-          #f9f4e7 31% 34%
-        ),
+        repeating-linear-gradient(90deg,transparent 0 31%,#f9f4e7 31% 34%),
         linear-gradient(#c1d6d2,#f3f1d7);
       box-shadow:0 5px 0 #94836c,15px 35px 30px #f4dca45c;
     }
     .window::before{
-      content:"";
-      position:absolute;
-      left:0;
-      right:0;
-      top:49%;
-      height:5px;
-      background:#faf3e3;
+      content:"";position:absolute;left:0;right:0;top:49%;height:5px;background:#faf3e3;
     }
     .window::after{
-      content:"";
-      position:absolute;
-      inset:-8px auto -9px -7px;
-      width:16%;
-      background:repeating-linear-gradient(
-        90deg,
-        #c8c1ac 0 9px,
-        #ded7c3 9px 14px
-      );
+      content:"";position:absolute;inset:-8px auto -9px -7px;width:16%;
+      background:repeating-linear-gradient(90deg,#c8c1ac 0 9px,#ded7c3 9px 14px);
       clip-path:polygon(0 0,100% 0,65% 60%,100% 100%,0 100%);
     }
     .clock{
-      right:3%;
-      top:4%;
-      width:6%;
-      aspect-ratio:1;
-      border:4px solid #a49478;
-      border-radius:50%;
-      background:#fff6e4;
-      box-shadow:0 3px 0 #a4947840;
+      right:3%;top:4%;width:6%;aspect-ratio:1;border:4px solid #a49478;
+      border-radius:50%;background:#fff6e4;box-shadow:0 3px 0 #a4947840;
     }
     .clock::before,.clock::after{
-      content:"";
-      position:absolute;
-      left:48%;
-      top:18%;
-      width:3px;
-      height:35%;
-      background:#647363;
-      transform-origin:50% 90%;
+      content:"";position:absolute;left:48%;top:18%;width:3px;height:35%;
+      background:#647363;transform-origin:50% 90%;
     }
     .clock::after{transform:rotate(115deg);height:28%;top:25%}
     .poster{
-      left:77%;
-      top:4%;
-      width:11%;
-      height:18%;
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      justify-content:center;
-      gap:4px;
-      border:5px solid #bcaa86;
-      background:#fffcf1;
-      box-shadow:0 4px 1px #998b7133;
-      color:#596e63;
-      font-size:14px;
+      left:77%;top:4%;width:11%;height:18%;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;gap:4px;border:5px solid #bcaa86;
+      background:#fffcf1;box-shadow:0 4px 1px #998b7133;color:#596e63;font-size:14px;
     }
     .poster .icon{width:54px;height:54px}
     .shelf{
-      left:3%;
-      top:33%;
-      width:16%;
-      height:43%;
-      border:5px solid #9e896a;
-      border-radius:4px;
-      background:#bca583;
+      left:3%;top:33%;width:16%;height:43%;border:5px solid #9e896a;
+      border-radius:4px;background:#bca583;
       box-shadow:6px 8px 0 #907e64,10px 14px 15px #5b51491a;
-      display:grid;
-      grid-template-rows:repeat(3,1fr);
+      display:grid;grid-template-rows:repeat(3,1fr);
     }
     .shelf-row{
-      display:flex;
-      justify-content:center;
-      align-items:end;
-      gap:5%;
-      padding:9%;
+      display:flex;justify-content:center;align-items:end;gap:5%;padding:9%;
       border-bottom:7px solid #9e896a;
     }
     .shelf-row:last-child{border-bottom:0}
     .book{
-      display:block;
-      width:16%;
-      height:90%;
-      border-radius:2px;
-      background:#7d8a78;
-      border-left:3px solid #d9d6bf;
-      box-shadow:1px 0 1px #5d574f55;
+      display:block;width:16%;height:90%;border-radius:2px;background:#7d8a78;
+      border-left:3px solid #d9d6bf;box-shadow:1px 0 1px #5d574f55;
     }
     .book:nth-child(2n){height:75%;background:#b3a18a}
     .book:nth-child(3n){background:#82949a;height:100%}
-    .lab .shelf{
-      border-color:#a7b1a4;
-      background:#d7ded1;
-      box-shadow:6px 8px 0 #929c90;
-    }
+    .lab .shelf{border-color:#a7b1a4;background:#d7ded1;box-shadow:6px 8px 0 #929c90}
     .lab .shelf-row{border-color:#a7b1a4}
     .bottle{
-      width:23%;
-      height:70%;
-      border:2px solid #899b91;
-      border-radius:4px 4px 7px 7px;
-      background:linear-gradient(transparent 50%,#b0c7b9 50%);
-      position:relative;
+      width:23%;height:70%;border:2px solid #899b91;border-radius:4px 4px 7px 7px;
+      background:linear-gradient(transparent 50%,#b0c7b9 50%);position:relative;
     }
     .bottle::before{
-      content:"";
-      position:absolute;
-      top:-7px;
-      left:22%;
-      width:56%;
-      height:7px;
-      border:2px solid #899b91;
-      background:#eaf0e4;
-      border-radius:2px;
+      content:"";position:absolute;top:-7px;left:22%;width:56%;height:7px;
+      border:2px solid #899b91;background:#eaf0e4;border-radius:2px;
     }
     .shelf-label{
-      position:absolute;
-      top:103%;
-      left:0;
-      right:0;
-      text-align:center;
-      font-size:14px;
-      color:#4e5955;
+      position:absolute;top:103%;left:0;right:0;text-align:center;font-size:14px;color:#4e5955;
     }
     .front-bench{
-      left:34%;
-      top:29%;
-      width:38%;
-      height:10%;
-      border:3px solid #b29b77;
-      border-radius:6px;
+      left:34%;top:29%;width:38%;height:10%;border:3px solid #b29b77;border-radius:6px;
       background:linear-gradient(#f0dfbc 70%,#b9a384 70%);
       box-shadow:0 7px 0 #8e7c62,0 10px 10px #60543d22;
-      display:flex;
-      align-items:center;
-      justify-content:space-around;
-      padding:5px;
+      display:flex;align-items:center;justify-content:space-around;padding:5px;
     }
     .lab .front-bench{
-      background:#f9f8ef;
-      border-color:#a4aea0;
+      background:#f9f8ef;border-color:#a4aea0;
       box-shadow:0 7px 0 #9ca493,0 10px 10px #60543d22;
     }
     .bench-books{
-      width:27%;
-      height:30px;
+      width:27%;height:30px;
       background:linear-gradient(
-        0deg,
-        #829182 0 25%,
-        #eee8d6 25% 35%,
-        #aa947b 35% 65%,
-        #eee8d6 65% 75%,
-        #6d837d 75%
+        0deg,#829182 0 25%,#eee8d6 25% 35%,#aa947b 35% 65%,
+        #eee8d6 65% 75%,#6d837d 75%
       );
       border-radius:3px;
     }
     .sink{
-      width:29%;
-      height:70%;
-      border:5px solid #94a39b;
-      border-radius:8px;
-      background:#cbd8d0;
-      box-shadow:inset 0 4px 0 #94a39b55;
-      position:relative;
+      width:29%;height:70%;border:5px solid #94a39b;border-radius:8px;
+      background:#cbd8d0;box-shadow:inset 0 4px 0 #94a39b55;position:relative;
     }
     .sink::before{
-      content:"";
-      position:absolute;
-      right:14%;
-      top:-15px;
-      width:17px;
-      height:18px;
-      border:4px solid #7d9187;
-      border-bottom:0;
-      border-radius:10px 10px 0 0;
+      content:"";position:absolute;right:14%;top:-15px;width:17px;height:18px;
+      border:4px solid #7d9187;border-bottom:0;border-radius:10px 10px 0 0;
     }
     .plant{
-      left:7%;
-      top:85%;
-      width:9%;
-      height:10%;
-      background:#ae8f6a;
-      border:3px solid #927554;
-      border-radius:6px 6px 25px 25px;
+      left:7%;top:85%;width:9%;height:10%;background:#ae8f6a;
+      border:3px solid #927554;border-radius:6px 6px 25px 25px;
       box-shadow:0 5px 4px #5d5a4230;
     }
     .plant i{
-      position:absolute;
-      width:50%;
-      height:85%;
-      top:-65%;
-      left:25%;
-      border-radius:90% 0 90% 0;
-      background:#829778;
-      transform:rotate(-25deg);
+      position:absolute;width:50%;height:85%;top:-65%;left:25%;
+      border-radius:90% 0 90% 0;background:#829778;transform:rotate(-25deg);
     }
-    .plant i:nth-child(2){
-      transform:rotate(65deg);
-      left:48%;
-      top:-50%;
-      background:#a0ae86;
-    }
-    .plant i:nth-child(3){
-      left:0;
-      transform:rotate(-75deg);
-      top:-45%;
-      background:#697f65;
-    }
-    .floor-mark{
-      left:24%;
-      top:40%;
-      width:52%;
-      height:3%;
-      border-bottom:1px dashed #b8a88d80;
-    }
-    .floor-label{
-      left:4%;
-      bottom:2%;
-      font-size:13px;
-      color:#625f50;
-      letter-spacing:.1em;
-    }
+    .plant i:nth-child(2){transform:rotate(65deg);left:48%;top:-50%;background:#a0ae86}
+    .plant i:nth-child(3){left:0;transform:rotate(-75deg);top:-45%;background:#697f65}
+    .floor-mark{left:24%;top:40%;width:52%;height:3%;border-bottom:1px dashed #b8a88d80}
+    .floor-label{left:4%;bottom:2%;font-size:13px;color:#625f50;letter-spacing:.1em}
 
-    /* 직접 누르는 학습 장소 */
     .activity{
-      position:absolute;
-      border:3px solid #a38b62;
-      border-radius:8px;
-      padding:0;
-      overflow:visible;
-      isolation:isolate;
-      box-shadow:
-        0 0 0 4px #f2d99538,
-        0 8px 0 #9a8263,
-        0 13px 15px #52463025;
-      background:#ead6ad;
-      transition:box-shadow .2s,transform .2s;
+      position:absolute;border:3px solid #a38b62;border-radius:8px;padding:0;
+      overflow:visible;isolation:isolate;
+      box-shadow:0 0 0 4px #f2d99538,0 8px 0 #9a8263,0 13px 15px #52463025;
+      background:#ead6ad;transition:box-shadow .2s,transform .2s;
     }
     .activity:hover{
       background:#f3e3c2;
-      box-shadow:
-        0 0 0 5px #e9ce8955,
-        0 8px 0 #9a8263,
-        0 14px 18px #52463032;
+      box-shadow:0 0 0 5px #e9ce8955,0 8px 0 #9a8263,0 14px 18px #52463032;
       transform:translateY(-2px);
     }
     .activity:active{transform:translateY(1px)}
     .activity.needs-work{animation:gentle-glow 3s ease-in-out infinite}
     .activity.complete{
-      border-color:#738a70;
-      animation:none;
+      border-color:#738a70;animation:none;
       box-shadow:0 8px 0 #9a8263,0 13px 15px #52463025;
     }
     .activity .badge{
-      position:absolute;
-      right:-12px;
-      top:-13px;
-      z-index:6;
-      width:30px;
-      height:30px;
-      display:grid;
-      place-items:center;
-      border:2px solid #9e8350;
-      border-radius:50%;
-      background:#fff1cb;
-      color:#645125;
-      font-size:18px;
-      font-weight:800;
+      position:absolute;right:-12px;top:-13px;z-index:6;width:30px;height:30px;
+      display:grid;place-items:center;border:2px solid #9e8350;border-radius:50%;
+      background:#fff1cb;color:#645125;font-size:18px;font-weight:800;
     }
-    .activity.complete .badge{
-      background:#dfebda;
-      border-color:#668564;
-      color:#2b6040;
-    }
+    .activity.complete .badge{background:#dfebda;border-color:#668564;color:#2b6040}
     .activity .object-label{
-      position:absolute;
-      left:4px;
-      right:4px;
-      bottom:5px;
-      z-index:4;
-      display:block;
-      padding:3px 2px;
-      border-radius:4px;
-      background:#fffdf4ed;
-      color:#39443f;
-      font-size:15px;
-      line-height:1.35;
-      overflow-wrap:anywhere;
+      position:absolute;left:4px;right:4px;bottom:5px;z-index:4;display:block;
+      padding:3px 2px;border-radius:4px;background:#fffdf4ed;color:#39443f;
+      font-size:15px;line-height:1.35;overflow-wrap:anywhere;
     }
     .activity.board{
-      left:34%;
-      top:3%;
-      width:38%;
-      height:19%;
-      border:7px solid #aa8c64;
-      border-radius:5px;
-      background:#4f6455;
-      color:#eef1da;
+      left:34%;top:3%;width:38%;height:19%;border:7px solid #aa8c64;
+      border-radius:5px;background:#4f6455;color:#eef1da;
       box-shadow:0 6px 0 #827159,0 0 0 4px #e6cf9d33;
     }
-    .board .object-label{
-      background:transparent;
-      color:#fffbed;
-      bottom:8px;
-      font-size:17px;
-    }
+    .board .object-label{background:transparent;color:#fffbed;bottom:8px;font-size:17px}
     .board .table-art{height:60%;color:#e2e8d0}
     .board.complete{border-color:#8a9a76}
     .table-art{
-      position:absolute;
-      left:5%;
-      right:5%;
-      top:5%;
-      height:62%;
-      display:flex;
-      justify-content:space-around;
-      align-items:center;
-      gap:6px;
-      color:#546c61;
+      position:absolute;left:5%;right:5%;top:5%;height:62%;display:flex;
+      justify-content:space-around;align-items:center;gap:6px;color:#546c61;
       pointer-events:none;
     }
-    .table-art .icon{
-      width:60px;
-      height:60px;
-      max-height:100%;
-    }
+    .table-art .icon{width:60px;height:60px;max-height:100%}
     .mini-paper{
-      width:38%;
-      height:83%;
-      display:grid;
-      place-items:center;
-      background:#fff8e6;
-      border:1px solid #c3b496;
-      box-shadow:2px 3px 1px #7b705926;
-      transform:rotate(-7deg);
-      font-size:19px;
-      color:#60756a;
+      width:38%;height:83%;display:grid;place-items:center;background:#fff8e6;
+      border:1px solid #c3b496;box-shadow:2px 3px 1px #7b705926;
+      transform:rotate(-7deg);font-size:19px;color:#60756a;
     }
     .mini-paper::after{
-      content:"";
-      width:60%;
-      height:3px;
-      background:#b7baa4;
+      content:"";width:60%;height:3px;background:#b7baa4;
       box-shadow:0 7px 0 #c7c8b5,0 -7px 0 #c7c8b5;
     }
     .mini-paper.written::after{display:none}
-    .mini-cards{
-      display:flex;
-      gap:4px;
-      width:45%;
-      justify-content:center;
-      transform:rotate(7deg);
-    }
+    .mini-cards{display:flex;gap:4px;width:45%;justify-content:center;transform:rotate(7deg)}
     .mini-cards span{
-      display:grid;
-      place-items:center;
-      width:34px;
-      height:40px;
-      border:1px solid #b8a786;
-      border-radius:3px;
-      background:#fff7e3;
-      font-size:18px;
-      box-shadow:2px 2px 0 #ab9c7f55;
+      display:grid;place-items:center;width:34px;height:40px;border:1px solid #b8a786;
+      border-radius:3px;background:#fff7e3;font-size:18px;box-shadow:2px 2px 0 #ab9c7f55;
     }
     .seat{
-      position:absolute;
-      z-index:-1;
-      width:26%;
-      height:21px;
-      background:#91a3a4;
-      border:3px solid #71868a;
-      border-radius:6px;
-      box-shadow:0 5px 0 #667d80;
+      position:absolute;z-index:-1;width:26%;height:21px;background:#91a3a4;
+      border:3px solid #71868a;border-radius:6px;box-shadow:0 5px 0 #667d80;
       pointer-events:none;
     }
     .seat.s1{left:12%;top:-26px}
@@ -748,571 +335,252 @@
     .seat.s3{left:12%;bottom:-30px}
     .seat.s4{right:12%;bottom:-30px}
     .lab .activity:not(.board){
-      background:#f7f6eb;
-      border-color:#a2af9b;
-      box-shadow:
-        0 0 0 4px #e2d29f33,
-        0 8px 0 #a4ae99,
-        0 13px 15px #52463025;
+      background:#f7f6eb;border-color:#a2af9b;
+      box-shadow:0 0 0 4px #e2d29f33,0 8px 0 #a4ae99,0 13px 15px #52463025;
     }
     .lab .activity.complete:not(.board){
-      border-color:#668564;
-      box-shadow:0 8px 0 #a4ae99,0 13px 15px #52463025;
+      border-color:#668564;box-shadow:0 8px 0 #a4ae99,0 13px 15px #52463025;
     }
-    .lab .seat{
-      border-radius:50%;
-      width:22%;
-      background:#91a4a9;
-    }
+    .lab .seat{border-radius:50%;width:22%;background:#91a4a9}
     .room-door{
-      position:absolute;
-      right:3%;
-      top:29%;
-      width:13%;
-      height:15%;
-      padding:5px;
-      border:5px solid #9f8a69;
-      border-radius:5px;
-      background:#b7a082;
-      color:var(--ink);
-      box-shadow:inset 5px 0 0 #a48d6d,0 5px 0 #86745c;
-      transform-origin:right center;
-      display:grid;
-      place-content:center;
-      gap:1px;
-      font-size:14px;
-      z-index:7;
+      position:absolute;right:3%;top:29%;width:13%;height:15%;padding:5px;
+      border:5px solid #9f8a69;border-radius:5px;background:#b7a082;color:var(--ink);
+      box-shadow:inset 5px 0 0 #a48d6d,0 5px 0 #86745c;transform-origin:right center;
+      display:grid;place-content:center;gap:1px;font-size:14px;z-index:7;
     }
     .room-door:hover{background:#a58d70}
     .room-door .icon{width:28px;height:28px;margin:auto}
     .room-door.ready{
-      outline:3px solid #b09a56;
-      outline-offset:4px;
-      animation:gentle-glow 3s infinite;
+      outline:3px solid #b09a56;outline-offset:4px;animation:gentle-glow 3s infinite;
     }
     .room-door .knob{
-      position:absolute;
-      left:7px;
-      top:49%;
-      width:8px;
-      height:8px;
-      border-radius:50%;
-      background:#f2dfa5;
+      position:absolute;left:7px;top:49%;width:8px;height:8px;
+      border-radius:50%;background:#f2dfa5;
     }
     .room-door.unlocking{box-shadow:0 0 0 8px #ead19088}
     .room-door.is-open{
       transform:perspective(600px) rotateY(-65deg);
-      filter:brightness(.8);
-      transition:transform .45s;
+      filter:brightness(.8);transition:transform .45s;
     }
     .room-stage{transition:opacity .25s}
     .room-stage.fading{opacity:0}
 
-    /* 최종 출구 */
     .exit-yard{
-      height:620px;
-      position:relative;
-      overflow:hidden;
-      background:linear-gradient(
-        #dee8df 0 48%,
-        #b5bea0 48% 68%,
-        #e7dbc2 68%
-      );
-      border:10px solid #a99d87;
-      border-radius:16px;
-      box-shadow:var(--shadow);
+      height:620px;position:relative;overflow:hidden;
+      background:linear-gradient(#dee8df 0 48%,#b5bea0 48% 68%,#e7dbc2 68%);
+      border:10px solid #a99d87;border-radius:16px;box-shadow:var(--shadow);
     }
     .exit-yard::before{
-      content:"";
-      position:absolute;
-      inset:68% 18% 0;
-      background:#f3e6cd;
+      content:"";position:absolute;inset:68% 18% 0;background:#f3e6cd;
       clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);
     }
     .school-wall{
-      position:absolute;
-      left:6%;
-      right:6%;
-      top:9%;
-      height:46%;
-      border:7px solid #b8af9b;
+      position:absolute;left:6%;right:6%;top:9%;height:46%;border:7px solid #b8af9b;
       background:repeating-linear-gradient(
-        90deg,
-        #eee9db 0 12%,
-        #a9c1bd 12% 22%,
-        #b6aa91 22% 24%
+        90deg,#eee9db 0 12%,#a9c1bd 12% 22%,#b6aa91 22% 24%
       );
       box-shadow:0 8px 0 #9f9681;
     }
     .school-wall::after{
-      content:"학교 출구";
-      position:absolute;
-      left:25%;
-      right:25%;
-      top:17%;
-      padding:8px;
-      background:#fff7e7;
-      border:3px solid #c2b496;
-      text-align:center;
-      font-size:22px;
-      letter-spacing:.12em;
+      content:"학교 출구";position:absolute;left:25%;right:25%;top:17%;padding:8px;
+      background:#fff7e7;border:3px solid #c2b496;text-align:center;
+      font-size:22px;letter-spacing:.12em;
     }
     .gate{
-      position:absolute;
-      left:30%;
-      top:43%;
-      width:40%;
-      height:39%;
-      border:8px solid #8e927c;
-      background:#d4d5bd;
-      color:#404d43;
-      padding:0;
-      border-radius:5px;
-      box-shadow:0 10px 15px #3b493e25;
-      perspective:800px;
+      position:absolute;left:30%;top:43%;width:40%;height:39%;
+      border:8px solid #8e927c;background:#d4d5bd;color:#404d43;padding:0;
+      border-radius:5px;box-shadow:0 10px 15px #3b493e25;perspective:800px;
     }
     .gate-panel{
-      position:absolute;
-      inset:0 50% 0 0;
+      position:absolute;inset:0 50% 0 0;
       background:
-        repeating-linear-gradient(
-          90deg,
-          #84977f 0 7px,
-          transparent 7px 24px
-        ),
+        repeating-linear-gradient(90deg,#84977f 0 7px,transparent 7px 24px),
         linear-gradient(
-          transparent 18%,
-          #8f9d84 18% 22%,
-          transparent 22% 78%,
-          #8f9d84 78% 82%,
-          transparent 82%
+          transparent 18%,#8f9d84 18% 22%,transparent 22% 78%,
+          #8f9d84 78% 82%,transparent 82%
         );
-      border:3px solid #87937a;
-      transform-origin:left;
-      transition:transform .55s;
+      border:3px solid #87937a;transform-origin:left;transition:transform .55s;
     }
     .gate-panel.right{left:50%;right:0;transform-origin:right}
     .gate.is-open .gate-panel{transform:rotateY(-75deg)}
     .gate.is-open .gate-panel.right{transform:rotateY(75deg)}
     .gate-label{
-      position:absolute;
-      left:12%;
-      right:12%;
-      top:35%;
-      padding:10px 5px;
-      border:2px solid #baa474;
-      background:#fff1c9;
-      border-radius:9px;
-      display:grid;
-      place-items:center;
-      gap:4px;
+      position:absolute;left:12%;right:12%;top:35%;padding:10px 5px;
+      border:2px solid #baa474;background:#fff1c9;border-radius:9px;
+      display:grid;place-items:center;gap:4px;
     }
     .exit-plant{
-      position:absolute;
-      bottom:13%;
-      left:9%;
-      width:12%;
-      height:20%;
-      border-radius:50% 50% 20% 20%;
-      background:#91a178;
-      box-shadow:10px 10px 0 #7b8f65;
+      position:absolute;bottom:13%;left:9%;width:12%;height:20%;
+      border-radius:50% 50% 20% 20%;background:#91a178;box-shadow:10px 10px 0 #7b8f65;
     }
-    .exit-plant.right{
-      left:auto;
-      right:9%;
-      background:#a4af88;
-    }
+    .exit-plant.right{left:auto;right:9%;background:#a4af88}
     .flash{
-      position:fixed;
-      inset:0;
-      background:#fffdf3;
-      z-index:90;
-      pointer-events:none;
+      position:fixed;inset:0;background:#fffdf3;z-index:90;pointer-events:none;
       animation:brighten .7s both;
     }
     .fly-key{
-      position:fixed;
-      z-index:100;
-      width:34px;
-      height:34px;
-      display:grid;
-      place-items:center;
-      border-radius:50%;
-      background:#fff0be;
-      color:#745d27;
-      box-shadow:0 0 20px #ecd58b;
-      pointer-events:none;
-      margin:0;
-      padding:0;
-      border:0;
-      inset:auto;
+      position:fixed;z-index:100;width:34px;height:34px;display:grid;place-items:center;
+      border-radius:50%;background:#fff0be;color:#745d27;box-shadow:0 0 20px #ecd58b;
+      pointer-events:none;margin:0;padding:0;border:0;inset:auto;
     }
     .fly-key .icon{width:26px;height:26px}
 
-    /* 문제창과 학습 도구 */
     dialog{
-      width:min(760px,calc(100% - 26px));
-      max-height:calc(100dvh - 32px);
-      padding:0;
-      border:1px solid #c8c0b0;
-      border-radius:20px;
-      background:var(--paper);
-      color:var(--ink);
-      box-shadow:0 24px 100px #26392e40;
-      overscroll-behavior:contain;
+      width:min(760px,calc(100% - 26px));max-height:calc(100dvh - 32px);padding:0;
+      border:1px solid #c8c0b0;border-radius:20px;background:var(--paper);color:var(--ink);
+      box-shadow:0 24px 100px #26392e40;overscroll-behavior:contain;
     }
-    dialog::backdrop{
-      background:#303c348c;
-      backdrop-filter:blur(3px);
-    }
+    dialog::backdrop{background:#303c348c;backdrop-filter:blur(3px)}
     .modal-header{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      padding:18px 23px;
-      border-bottom:1px solid #ded8ca;
-      background:#f4efe4;
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:18px 23px;border-bottom:1px solid #ded8ca;background:#f4efe4;
     }
     .modal-header h2{margin:0;font-size:20px}
     .modal-header button{padding:7px 12px;flex:none}
     .modal-body{padding:23px;overflow-wrap:anywhere}
     .modal-body>:last-child{margin-bottom:0}
     .question-meta{
-      display:flex;
-      justify-content:space-between;
-      gap:10px;
-      flex-wrap:wrap;
-      margin-bottom:14px;
+      display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;
     }
     .question-text{font-size:19px;line-height:1.65;margin:16px 0}
     .concept{
-      padding:12px 15px;
-      background:#eeefe6;
-      border:1px solid #cdd3c2;
-      border-radius:11px;
-      margin:12px 0;
+      padding:12px 15px;background:#eeefe6;border:1px solid #cdd3c2;
+      border-radius:11px;margin:12px 0;
     }
     .concept summary{cursor:pointer;font-weight:700}
     .concept p{margin-top:10px}
-    .instruction{
-      color:#3f5f5b;
-      font-weight:650;
-      margin-bottom:12px;
-    }
-    .choices{
-      display:grid;
-      gap:10px;
-      border:0;
-      padding:0;
-      margin:0 0 18px;
-      min-width:0;
-    }
+    .instruction{color:#3f5f5b;font-weight:650;margin-bottom:12px}
+    .choices{display:grid;gap:10px;border:0;padding:0;margin:0 0 18px;min-width:0}
     .choice{
-      display:flex;
-      gap:12px;
-      align-items:flex-start;
-      padding:13px 15px;
-      border:1px solid #c4c7ba;
-      border-radius:11px;
-      background:#fffdf7;
-      cursor:pointer;
+      display:flex;gap:12px;align-items:flex-start;padding:13px 15px;
+      border:1px solid #c4c7ba;border-radius:11px;background:#fffdf7;cursor:pointer;
     }
     .choice:hover{background:#f0eee1}
-    .choice:has(input:checked){
-      border:2px solid #53756b;
-      background:#edf1e5;
-      padding:12px 14px;
-    }
+    .choice:has(input:checked){border:2px solid #53756b;background:#edf1e5;padding:12px 14px}
     .choice input{
-      flex:none;
-      margin:7px 0 0;
-      width:19px;
-      height:19px;
-      accent-color:var(--teal);
+      flex:none;margin:7px 0 0;width:19px;height:19px;accent-color:var(--teal);
     }
-    .choice:focus-within{
-      outline:2px solid #8b651f;
-      outline-offset:2px;
-    }
+    .choice:focus-within{outline:2px solid #8b651f;outline-offset:2px}
     fieldset:disabled .choice{cursor:default;opacity:.85}
     .blank-row{
-      display:grid;
-      grid-template-columns:1fr minmax(120px,.7fr);
-      gap:12px;
-      align-items:center;
-      margin-bottom:12px;
-      padding:12px;
-      background:#f3f0e5;
-      border-radius:10px;
+      display:grid;grid-template-columns:1fr minmax(120px,.7fr);gap:12px;
+      align-items:center;margin-bottom:12px;padding:12px;background:#f3f0e5;border-radius:10px;
     }
     .blank-row select,table select{
-      width:100%;
-      min-height:44px;
-      padding:9px 27px 9px 9px;
-      border:1px solid #a9b4a4;
-      border-radius:8px;
-      color:var(--ink);
-      background-color:#fffdf8;
+      width:100%;min-height:44px;padding:9px 27px 9px 9px;border:1px solid #a9b4a4;
+      border-radius:8px;color:var(--ink);background-color:#fffdf8;
       background-image:
         linear-gradient(45deg,transparent 50%,#657b6c 50%),
         linear-gradient(135deg,#657b6c 50%,transparent 50%);
-      background-position:
-        calc(100% - 15px) 19px,
-        calc(100% - 10px) 19px;
-      background-size:5px 5px;
-      background-repeat:no-repeat;
-      appearance:none;
-      font-size:16px;
+      background-position:calc(100% - 15px) 19px,calc(100% - 10px) 19px;
+      background-size:5px 5px;background-repeat:no-repeat;appearance:none;font-size:16px;
     }
     .card-slots{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-    .card-slot{
-      padding:16px;
-      border:2px dashed #b7b29c;
-      border-radius:13px;
-      background:#f3f0e3;
-    }
+    .card-slot{padding:16px;border:2px dashed #b7b29c;border-radius:13px;background:#f3f0e3}
     .allele-options{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
     .allele-card{
-      position:relative;
-      display:grid;
-      place-items:center;
-      min-width:62px;
-      min-height:55px;
-      padding:8px;
-      border:2px solid #bbb094;
-      border-radius:9px;
-      background:#fffcf0;
-      font-weight:700;
-      cursor:pointer;
+      position:relative;display:grid;place-items:center;min-width:62px;min-height:55px;
+      padding:8px;border:2px solid #bbb094;border-radius:9px;background:#fffcf0;
+      font-weight:700;cursor:pointer;
     }
     .allele-card:has(input:checked){
-      border-color:#386664;
-      background:#e5eee0;
-      box-shadow:0 0 0 2px #91a38b66;
+      border-color:#386664;background:#e5eee0;box-shadow:0 0 0 2px #91a38b66;
     }
-    .allele-card:focus-within{
-      outline:3px solid #8b651f;
-      outline-offset:2px;
-    }
+    .allele-card:focus-within{outline:3px solid #8b651f;outline-offset:2px}
     .hint-box,.feedback{
-      padding:16px;
-      border-radius:12px;
-      margin:16px 0;
-      border:1px solid #c5b487;
-      background:#faf0d7;
+      padding:16px;border-radius:12px;margin:16px 0;border:1px solid #c5b487;background:#faf0d7;
     }
-    .feedback.correct{
-      background:#eef5e9;
-      border-color:#7da077;
-      color:#234f36;
-    }
-    .feedback.wrong{
-      background:#fbefeb;
-      border-color:#c08c7c;
-      color:#7a302b;
-    }
+    .feedback.correct{background:#eef5e9;border-color:#7da077;color:#234f36}
+    .feedback.wrong{background:#fbefeb;border-color:#c08c7c;color:#7a302b}
     .feedback p{margin:9px 0}
     .feedback .actions{margin-top:13px}
     .feedback details{margin-top:14px;color:var(--ink)}
-    .answer-detail{
-      padding:14px 0;
-      border-top:1px solid #c4cdbd;
-      margin-top:12px;
-    }
+    .answer-detail{padding:14px 0;border-top:1px solid #c4cdbd;margin-top:12px}
     .form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
     .form-actions button{flex:1 1 160px}
     .punnett{
-      width:100%;
-      border-collapse:separate;
-      border-spacing:6px;
-      table-layout:fixed;
-      margin:12px 0;
+      width:100%;border-collapse:separate;border-spacing:6px;table-layout:fixed;margin:12px 0;
     }
     .punnett th,.punnett td{
-      padding:10px;
-      border:1px solid #c8cebd;
-      border-radius:8px;
-      text-align:center;
-      background:#f4f4ea;
-      vertical-align:top;
+      padding:10px;border:1px solid #c8cebd;border-radius:8px;text-align:center;
+      background:#f4f4ea;vertical-align:top;
     }
     .punnett th:first-child{width:18%}
     .punnett th{font-size:16px;background:#e4e8d9}
     .punnett td{background:#fffefa}
     .punnett select{font-size:16px}
-    .cell-note{
-      display:block;
-      font-size:14px;
-      text-align:left;
-      line-height:1.45;
-      margin-top:7px;
-    }
-    .punnett .cell-correct{
-      background:#e4f0dd;
-      border-color:#6d9665;
-    }
-    .punnett .cell-wrong{
-      background:#faeae3;
-      border-color:#b17264;
-    }
+    .cell-note{display:block;font-size:14px;text-align:left;line-height:1.45;margin-top:7px}
+    .punnett .cell-correct{background:#e4f0dd;border-color:#6d9665}
+    .punnett .cell-wrong{background:#faeae3;border-color:#b17264}
     .ratios{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-    .ratio-card{
-      padding:14px;
-      border:1px solid #c9cfbd;
-      border-radius:11px;
-      background:#fafbf2;
-    }
+    .ratio-card{padding:14px;border:1px solid #c9cfbd;border-radius:11px;background:#fafbf2}
     .ratio-card p{font-size:15px;margin:6px 0}
 
-    /* 가계도 */
     .pedigree-figure{margin:16px 0}
     .pedigree-canvas{
-      position:relative;
-      width:100%;
-      height:235px;
-      border:1px solid #c7cbbb;
-      border-radius:12px;
-      background:#f7f7ed;
+      position:relative;width:100%;height:235px;border:1px solid #c7cbbb;
+      border-radius:12px;background:#f7f7ed;
     }
     .pedigree-lines{
-      position:absolute;
-      inset:0;
-      width:100%;
-      height:100%;
-      stroke:#72816e;
-      stroke-width:.6;
-      fill:none;
+      position:absolute;inset:0;width:100%;height:100%;
+      stroke:#72816e;stroke-width:.6;fill:none;
     }
     .person{
-      position:absolute;
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      gap:4px;
-      width:76px;
-      transform:translate(-50%,-18px);
-      font-size:15px;
-      line-height:1.4;
+      position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;
+      width:76px;transform:translate(-50%,-18px);font-size:15px;line-height:1.4;
     }
-    .person.selectable{
-      cursor:pointer;
-      min-height:70px;
-      border-radius:8px;
-    }
+    .person.selectable{cursor:pointer;min-height:70px;border-radius:8px}
     .person.selectable:hover{background:#e8ebdbb3}
     .symbol{
-      display:inline-block;
-      width:36px;
-      height:36px;
-      flex:none;
-      border:3px solid #445d4e;
-      background:#fffdf7;
+      display:inline-block;width:36px;height:36px;flex:none;
+      border:3px solid #445d4e;background:#fffdf7;
     }
     .symbol.female{border-radius:50%}
     .symbol.affected{background:#657f62}
-    .person input:checked+.symbol{
-      outline:4px solid #997c39;
-      outline-offset:4px;
-    }
-    .person input:focus-visible+.symbol{
-      outline:3px solid #8b651f;
-      outline-offset:5px;
-    }
-    .generation{
-      position:absolute;
-      left:3%;
-      font-size:18px;
-      font-weight:700;
-    }
+    .person input:checked+.symbol{outline:4px solid #997c39;outline-offset:4px}
+    .person input:focus-visible+.symbol{outline:3px solid #8b651f;outline-offset:5px}
+    .generation{position:absolute;left:3%;font-size:18px;font-weight:700}
     .pedigree-legend{
-      display:flex;
-      flex-wrap:wrap;
-      gap:8px 15px;
-      margin-top:9px;
-      font-size:14px;
-      color:#46594c;
+      display:flex;flex-wrap:wrap;gap:8px 15px;margin-top:9px;font-size:14px;color:#46594c;
     }
     .pedigree-legend>span{display:flex;align-items:center;gap:7px}
     .pedigree-legend .symbol{width:20px;height:20px;border-width:2px}
 
-    /* 복습과 결과 */
     .review-card{
-      padding:18px;
-      border:1px solid #c8c8b8;
-      border-radius:13px;
-      background:#f9f7ed;
-      margin-bottom:17px;
+      padding:18px;border:1px solid #c8c8b8;border-radius:13px;background:#f9f7ed;margin-bottom:17px;
     }
     .review-card p{margin:8px 0}
     .review-card summary{cursor:pointer;font-weight:650}
     .review-card button{margin-top:13px}
     .result{
-      max-width:850px;
-      margin:36px auto;
-      padding:30px;
-      background:var(--paper);
-      border:1px solid var(--line);
-      border-radius:22px;
-      box-shadow:var(--shadow);
+      max-width:850px;margin:36px auto;padding:30px;background:var(--paper);
+      border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
     }
     .result-badge{
-      display:inline-flex;
-      align-items:center;
-      gap:9px;
-      padding:9px 16px;
-      background:#e7eedc;
-      border:1px solid #b8c6a5;
-      border-radius:30px;
-      color:#345c3d;
-      font-weight:700;
-      margin-bottom:20px;
+      display:inline-flex;align-items:center;gap:9px;padding:9px 16px;background:#e7eedc;
+      border:1px solid #b8c6a5;border-radius:30px;color:#345c3d;font-weight:700;margin-bottom:20px;
     }
-    .result-numbers{
-      display:grid;
-      grid-template-columns:repeat(2,1fr);
-      gap:12px;
-      margin:22px 0;
-    }
-    .result-numbers>div{
-      padding:17px;
-      background:#f4f0e3;
-      border-radius:12px;
-    }
+    .result-numbers{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0}
+    .result-numbers>div{padding:17px;background:#f4f0e3;border-radius:12px}
     .result-numbers strong{font-size:27px;display:block}
     .unit-result{margin:16px 0}
     .unit-result>div{
-      display:flex;
-      justify-content:space-between;
-      gap:12px;
-      padding:11px 0;
-      border-bottom:1px solid #dedacb;
+      display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #dedacb;
     }
     .result .actions{margin-top:20px}
     .toast{
-      position:fixed;
-      bottom:20px;
-      left:50%;
-      transform:translateX(-50%);
-      width:max-content;
-      max-width:calc(100% - 30px);
-      padding:12px 20px;
-      border:1px solid #a9b09b;
-      background:#fffdf3;
-      box-shadow:var(--shadow);
-      border-radius:12px;
-      z-index:120;
+      position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+      width:max-content;max-width:calc(100% - 30px);padding:12px 20px;
+      border:1px solid #a9b09b;background:#fffdf3;box-shadow:var(--shadow);
+      border-radius:12px;z-index:120;
     }
 
     @keyframes gentle-glow{
       50%{outline-color:#ddbd67;filter:brightness(1.035)}
     }
     @keyframes brighten{
-      0%{opacity:0}
-      45%{opacity:1}
-      100%{opacity:0}
+      0%{opacity:0}45%{opacity:1}100%{opacity:0}
     }
-
     @media(max-width:760px){
       .wrapper{padding:12px}
       .start{padding:12px}
@@ -1329,12 +597,7 @@
       .poster .icon{width:35px;height:35px}
       .window{border-width:4px}
       .clock{border-width:2px}
-      .activity .object-label{
-        font-size:14px;
-        left:2px;
-        right:2px;
-        padding:4px 0;
-      }
+      .activity .object-label{font-size:14px;left:2px;right:2px;padding:4px 0}
       .board .object-label{font-size:15px}
       .activity.board{border-width:4px}
       .table-art .icon{width:43px;height:43px}
@@ -1375,7 +638,6 @@
       .map-help{font-size:14px}
       .room-meta>p{font-size:15px}
     }
-
     @media(max-width:390px){
       .room{height:650px}
       .stats{grid-template-columns:repeat(2,1fr)}
@@ -1390,7 +652,6 @@
       .pedigree-canvas{height:220px}
       .result-numbers strong{font-size:23px}
     }
-
     @media(prefers-reduced-motion:reduce){
       *,*::before,*::after{
         animation:none!important;
@@ -1404,8 +665,7 @@
 <body>
   <a href="#main" class="skip-link primary">본문으로 이동</a>
 
-  <svg aria-hidden="true" width="0" height="0"
-       style="position:absolute;overflow:hidden">
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
     <defs>
       <symbol id="i-key" viewBox="0 0 48 48">
         <circle cx="14" cy="17" r="9"/>
@@ -1461,10 +721,7 @@
             교실에 숨겨진 유전 문제를 해결하고 열쇠를 모으세요.
             모든 문을 열고 학교 밖으로 나가면 탈출에 성공합니다.
           </p>
-          <p class="safe">
-            학교에서 안전하게 진행하는 학습 활동입니다.
-            캐릭터 없이 사물을 클릭하거나 키보드로 선택해 조사합니다.
-          </p>
+          <p class="safe">? 표시가 있는 사물을 눌러 문제를 풀어 보세요.</p>
           <div id="startNotice" class="notice" hidden></div>
           <div class="actions">
             <button id="startButton" class="primary">시작하기</button>
@@ -1479,8 +736,7 @@
       </div>
     </section>
 
-    <section id="gameScreen" class="wrapper"
-             aria-label="교실 탐색" hidden>
+    <section id="gameScreen" class="wrapper" aria-label="교실 탐색" hidden>
       <header class="hud">
         <div class="hud-title">
           <p class="eyebrow">현재 교실</p>
@@ -1508,9 +764,7 @@
         <div class="stat">
           <span>전체 진행률</span>
           <strong id="progressValue">0%</strong>
-          <div class="progress-track">
-            <span id="progressBar"></span>
-          </div>
+          <div class="progress-track"><span id="progressBar"></span></div>
         </div>
         <div class="stat">
           <span>힌트 사용</span>
@@ -1520,8 +774,7 @@
 
       <div class="room-meta">
         <p id="roomGoal" class="muted"></p>
-        <div id="keySlots" class="key-slots"
-             aria-label="현재 교실 열쇠 보관함"></div>
+        <div id="keySlots" class="key-slots" aria-label="현재 교실 열쇠 보관함"></div>
       </div>
 
       <div id="roomStage" class="room-stage" tabindex="-1"></div>
@@ -1531,14 +784,11 @@
           <span class="legend-dot">?</span> 조사할 자료　
           <span class="legend-dot done">✓</span> 해결한 자료
         </span>
-        <span>
-          클릭·터치 또는 Tab으로 선택한 뒤 Enter · 자동 저장
-        </span>
+        <span>클릭·터치 또는 Tab으로 선택한 뒤 Enter · 자동 저장</span>
       </div>
     </section>
 
-    <section id="resultScreen" class="wrapper"
-             aria-label="학습 결과" hidden></section>
+    <section id="resultScreen" class="wrapper" aria-label="학습 결과" hidden></section>
   </main>
 
   <dialog id="modal" aria-labelledby="modalTitle">
@@ -1550,8 +800,7 @@
   </dialog>
 
   <div id="toast" class="toast" role="status" hidden></div>
-  <p id="announcer" class="sr-only"
-     aria-live="polite" aria-atomic="true"></p>
+  <p id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></p>
 
   <script>
   (() => {
@@ -1560,159 +809,71 @@
     const SAVE_KEY = "geneticsClassroomRevision3";
     const VERSION = 3;
     const $ = id => document.getElementById(id);
-
     const esc = value => String(value).replace(
       /[&<>"']/g,
-      c => ({
-        "&":"&amp;",
-        "<":"&lt;",
-        ">":"&gt;",
-        '"':"&quot;",
-        "'":"&#39;"
-      }[c])
+      c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])
     );
-
     const icon = name =>
-      `<svg class="icon${name === "key" ? " key-icon" : ""}"
-            aria-hidden="true">
-        <use href="#i-${name}"></use>
-      </svg>`;
+      `<svg class="icon${name === "key" ? " key-icon" : ""}" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
 
     const ROOMS = [
       {
-        id:"basic",
-        name:"유전 기초 교실",
-        key:"파란 열쇠",
-        color:"blue",
-        theme:"basic",
-        goal:"유전 정보의 구조와 단일 유전자 모형",
-        shelf:"유전 개념 도서",
-        poster:"DNA",
+        id:"basic",name:"유전 기초 교실",key:"파란 열쇠",color:"blue",theme:"basic",
+        goal:"유전 정보의 구조와 단일 유전자 모형",shelf:"유전 개념 도서",poster:"DNA",
         art:["dna","book","dna","grid","book"],
-        labels:[
-          "용어 칠판",
-          "대립유전자 카드",
-          "분류 문제지",
-          "퍼넷 활동지",
-          "확률 노트"
-        ]
+        labels:["용어 칠판","대립유전자 카드","분류 문제지","퍼넷 활동지","확률 노트"]
       },
       {
-        id:"pedigree",
-        name:"가계도 분석실",
-        key:"초록 열쇠",
-        color:"green",
-        theme:"lab",
-        goal:"가상 가계도를 읽고 가능한 유전자형 추론하기",
-        shelf:"가상 자료 보관장",
-        poster:"가계도",
+        id:"pedigree",name:"가계도 분석실",key:"초록 열쇠",color:"green",theme:"lab",
+        goal:"가상 가계도를 읽고 가능한 유전자형 추론하기",shelf:"가상 자료 보관장",poster:"가계도",
         art:["pedigree","scope","pedigree","computer","book"],
-        labels:[
-          "가계도 범례",
-          "가상 가족 자료",
-          "부모 유전자 카드",
-          "우성 모형 자료",
-          "후보 유전자형"
-        ]
+        labels:["가계도 범례","가상 가족 자료","부모 유전자 카드","우성 모형 자료","후보 유전자형"]
       },
       {
-        id:"blood",
-        name:"ABO 혈액형 교실",
-        key:"빨간 열쇠",
-        color:"red",
-        theme:"lab blood",
-        goal:"ABO 대립유전자와 자녀 혈액형의 가능성",
-        shelf:"교육용 모형 보관장",
-        poster:"ABO",
+        id:"blood",name:"ABO 혈액형 교실",key:"빨간 열쇠",color:"red",theme:"lab blood",
+        goal:"ABO 대립유전자와 자녀 혈액형의 가능성",shelf:"교육용 모형 보관장",poster:"ABO",
         art:["tubes","computer","tubes","grid","book"],
-        labels:[
-          "혈액형 안내판",
-          "대립유전자 자료",
-          "유전자 카드",
-          "조합 활동지",
-          "자료 해석 노트"
-        ]
+        labels:["혈액형 안내판","대립유전자 자료","유전자 카드","조합 활동지","자료 해석 노트"]
       },
       {
-        id:"sex",
-        name:"성염색체 유전 교실",
-        key:"보라색 열쇠",
-        color:"purple",
-        theme:"lab chromosome",
-        goal:"단순화한 X 염색체 연관 유전 모형 탐구",
-        shelf:"염색체 모형 보관장",
-        poster:"X · Y",
+        id:"sex",name:"성염색체 유전 교실",key:"보라색 열쇠",color:"purple",theme:"lab chromosome",
+        goal:"단순화한 X 염색체 연관 유전 모형 탐구",shelf:"염색체 모형 보관장",poster:"X · Y",
         art:["chromosome","book","grid","chromosome","computer"],
-        labels:[
-          "성염색체 안내판",
-          "보인자 개념 카드",
-          "자녀 조합표",
-          "염색체 카드",
-          "전달 경로 자료"
-        ]
+        labels:["성염색체 안내판","보인자 개념 카드","자녀 조합표","염색체 카드","전달 경로 자료"]
       },
       {
-        id:"final",
-        name:"종합 문제 교실",
-        key:"황금 열쇠",
-        color:"gold",
-        theme:"final-room",
-        goal:"앞서 배운 개념을 독립적인 다섯 사례에 적용하기",
-        shelf:"단원별 복습 자료",
-        poster:"개념 연결",
+        id:"final",name:"종합 문제 교실",key:"황금 열쇠",color:"gold",theme:"final-room",
+        goal:"앞서 배운 개념을 독립적인 다섯 사례에 적용하기",shelf:"단원별 복습 자료",poster:"개념 연결",
         art:["book","pedigree","dna","tubes","chromosome"],
-        labels:[
-          "용어 정리판",
-          "가상 가계도",
-          "유전자형 후보",
-          "ABO 조합표",
-          "성염색체 자료"
-        ]
+        labels:["용어 정리판","가상 가계도","유전자형 후보","ABO 조합표","성염색체 자료"]
       }
     ];
 
     const PROBABILITY_NOTE =
       "확률은 각 출생에서 가능한 결과를 나타냅니다. 적은 수의 실제 자녀에게 이 비율이 반드시 그대로 나타나는 것은 아닙니다.";
-
     const MODEL_NOTE =
       "모든 인물과 가계도는 가상 사례이며, 이 활동으로 실제 개인의 유전 상태나 질환을 진단하지 않습니다.";
 
     const PUNNETTS = {
       basic:{
-        parents:["Pp","Pp"],
-        columns:["P","p"],
-        rows:["P","p"],
-        options:["PP","Pp","pp"],
-        model:"simple"
+        parents:["Pp","Pp"],columns:["P","p"],rows:["P","p"],
+        options:["PP","Pp","pp"],model:"simple"
       },
       blood:{
-        parents:["Iᴬi","Iᴮi"],
-        columns:["Iᴬ","i"],
-        rows:["Iᴮ","i"],
-        options:["IᴬIᴬ","IᴬIᴮ","Iᴬi","Iᴮi","ii"],
-        model:"abo"
+        parents:["Iᴬi","Iᴮi"],columns:["Iᴬ","i"],rows:["Iᴮ","i"],
+        options:["IᴬIᴬ","IᴬIᴮ","Iᴬi","Iᴮi","ii"],model:"abo"
       },
       sex:{
-        parents:["XᴺXⁿ","XᴺY"],
-        columns:["Xᴺ","Xⁿ"],
-        rows:["Xᴺ","Y"],
-        options:["XᴺXᴺ","XᴺXⁿ","XⁿXⁿ","XᴺY","XⁿY"],
-        model:"x"
+        parents:["XᴺXⁿ","XᴺY"],columns:["Xᴺ","Xⁿ"],rows:["Xᴺ","Y"],
+        options:["XᴺXᴺ","XᴺXⁿ","XⁿXⁿ","XᴺY","XⁿY"],model:"x"
       }
     };
 
-    /* 문제는 이 배열에서 관리합니다. */
     const questions = [
       {
-        id:"basic-01",
-        room:"basic",
-        type:"blanks",
+        id:"basic-01",room:"basic",type:"blanks",
         question:"다음 설명에 맞는 용어를 각각 골라 주세요.",
-        slots:[
-          "유전 정보를 담는 핵산 물질",
-          "기능을 하는 RNA나 단백질 생성에 관여하는 DNA의 구간",
-          "DNA가 단백질과 함께 조직된 구조"
-        ],
+        slots:["유전 정보를 담는 핵산 물질","기능을 하는 RNA나 단백질 생성에 관여하는 DNA의 구간","DNA가 단백질과 함께 조직된 구조"],
         choices:["DNA","유전자","염색체","대립유전자"],
         answer:["DNA","유전자","염색체"],
         explanation:"DNA는 유전 정보를 담는 물질입니다. 유전자는 기능적 산물의 생성에 관여하는 DNA 구간이며, 염색체는 DNA와 단백질로 이루어진 구조입니다. 같은 유전자의 서로 다른 형태는 대립유전자라고 합니다.",
@@ -1722,45 +883,28 @@
         hint:"설명이 ‘물질’을 묻는지, ‘구간’을 묻는지, ‘구조’를 묻는지 먼저 구별하세요."
       },
       {
-        id:"basic-02",
-        room:"basic",
-        type:"true-false",
+        id:"basic-02",room:"basic",type:"true-false",
         question:"가상 단일 유전자 모형에서 Pp가 PP와 같은 표현형을 보인다면, P가 p보다 더 강하거나 우수하다는 뜻이다.",
-        choices:["참","거짓"],
-        answer:1,
+        choices:["참","거짓"],answer:1,
         explanation:"거짓입니다. 이 완전 우성 모형에서는 Pp의 표현형을 기준으로 P를 p에 대해 우성이라고 부릅니다. 우성·열성은 우열이나 강약을 뜻하지 않습니다. p는 Pp에 남아 다음 세대로 전달될 수 있습니다.",
-        wrongExplanations:[
-          "표현형으로 드러나는 방식과 형질의 우수성은 서로 다른 판단입니다.",
-          ""
-        ],
+        wrongExplanations:["표현형으로 드러나는 방식과 형질의 우수성은 서로 다른 판단입니다.",""],
         concept:"완전 우성 모형과 우성·열성의 의미",
         card:"여기서는 한 상염색체 유전자에 P와 p 두 대립유전자가 있고, Pp와 PP의 표현형이 같은 완전 우성 모형만 다룹니다.",
         hint:"한 대립유전자가 이형접합에서 표현형으로 드러난다는 사실로 가치나 강약을 판단할 수 있을까요?"
       },
       {
-        id:"basic-03",
-        room:"basic",
-        type:"multi",
+        id:"basic-03",room:"basic",type:"multi",
         question:"다음 중 유전자형을 나타낸 것을 모두 고르세요.",
-        choices:["Pp","특정 형질이 나타남","pp","A형 혈액형"],
-        answer:[0,2],
+        choices:["Pp","특정 형질이 나타남","pp","A형 혈액형"],answer:[0,2],
         explanation:"Pp와 pp는 대립유전자 조합, 즉 유전자형입니다. ‘특정 형질이 나타남’과 ‘A형 혈액형’은 관찰하거나 검사하여 확인하는 표현형입니다. A형만으로 IᴬIᴬ와 Iᴬi를 구별할 수는 없습니다.",
-        wrongExplanations:[
-          "",
-          "형질이 나타난다는 관찰 결과와 대립유전자 조합을 구별하세요.",
-          "",
-          "A형이라는 검사 결과만으로 대립유전자 두 개의 조합이 하나로 정해지지는 않습니다."
-        ],
+        wrongExplanations:["","형질이 나타난다는 관찰 결과와 대립유전자 조합을 구별하세요.","","A형이라는 검사 결과만으로 대립유전자 두 개의 조합이 하나로 정해지지는 않습니다."],
         concept:"유전자형과 표현형",
         card:"유전자형은 대립유전자 조합입니다. 표현형은 유전자형과 환경 등의 영향을 받아 나타나는 관찰 가능한 특성입니다.",
         hint:"기호가 대립유전자 두 개의 조합을 적은 것인지, 관찰 결과를 적은 것인지 살펴보세요."
       },
       {
-        id:"basic-04",
-        room:"basic",
-        type:"punnett",
+        id:"basic-04",room:"basic",type:"punnett",punnett:"basic",
         question:"가상 완전 우성 모형에서 부모가 모두 Pp입니다. 각 생식세포의 생성 확률이 같을 때 퍼넷 사각형 네 칸을 완성하세요.",
-        punnett:"basic",
         explanation:"각 부모는 P와 p를 각각 1/2의 확률로 전달합니다. 가로와 세로의 대립유전자를 하나씩 결합하면 PP, Pp, Pp, pp가 됩니다. 유전자형 비율은 1:2:1, 우성:열성 표현형 비율은 3:1입니다.",
         wrong:"각 칸에는 가로와 세로에서 온 대립유전자가 하나씩 들어가야 합니다.",
         concept:"퍼넷 사각형 · 유전자형 비율과 표현형 비율",
@@ -1768,70 +912,38 @@
         hint:"칸마다 위쪽 글자와 왼쪽 글자를 한 개씩 가져와 조합해 보세요."
       },
       {
-        id:"basic-05",
-        room:"basic",
-        type:"inference",
+        id:"basic-05",room:"basic",type:"inference",
         question:"가상 모형에서 Pp × pp인 두 부모의 자녀가 태어납니다. 앞선 세 자녀가 모두 pp였어도, 다음 자녀가 pp일 확률은 얼마일까요? 각 출생은 독립이라고 가정합니다.",
-        choices:["0%","1/4 (25%)","1/2 (50%)","1 (100%)"],
-        answer:2,
+        choices:["0%","1/4 (25%)","1/2 (50%)","1 (100%)"],answer:2,
         explanation:"Pp인 부모는 P 또는 p를 각각 1/2로, pp인 부모는 p만 전달합니다. 따라서 다음 자녀가 pp일 확률도 1/2입니다. 앞선 자녀의 유전자형은 다음 출생의 확률을 바꾸지 않습니다.",
-        wrongExplanations:[
-          "앞서 같은 결과가 나왔다는 이유로 다음 결과가 불가능해지지는 않습니다.",
-          "두 부모가 모두 두 종류의 대립유전자를 전달하는 조합인지 확인하세요.",
-          "",
-          "한 부모는 P도 전달할 수 있으므로 한 유전자형만 가능한 조합은 아닙니다."
-        ],
-        concept:"생식세포와 독립적인 출생 확률",
-        card:PROBABILITY_NOTE,
+        wrongExplanations:["앞서 같은 결과가 나왔다는 이유로 다음 결과가 불가능해지지는 않습니다.","두 부모가 모두 두 종류의 대립유전자를 전달하는 조합인지 확인하세요.","","한 부모는 P도 전달할 수 있으므로 한 유전자형만 가능한 조합은 아닙니다."],
+        concept:"생식세포와 독립적인 출생 확률",card:PROBABILITY_NOTE,
         hint:"이전 출생 결과는 잠시 빼고, 각 부모가 이번에 전달할 수 있는 대립유전자만 적어 보세요."
       },
-
       {
-        id:"pedigree-01",
-        room:"pedigree",
-        type:"single",
-        pedigree:"A",
+        id:"pedigree-01",room:"pedigree",type:"single",pedigree:"A",
         question:"가계도에서 II-2를 바르게 읽은 설명은 무엇인가요?",
-        choices:[
-          "1세대의 형질이 나타난 남성",
-          "2세대의 형질이 나타나지 않은 여성",
-          "2세대의 형질이 나타난 여성",
-          "2세대의 형질이 나타난 남성"
-        ],
+        choices:["1세대의 형질이 나타난 남성","2세대의 형질이 나타나지 않은 여성","2세대의 형질이 나타난 여성","2세대의 형질이 나타난 남성"],
         answer:2,
         explanation:"II는 2세대, 2는 그 세대의 두 번째 개인입니다. 원은 여성, 내부가 채워진 도형은 이 가계도에서 조사하는 형질이 나타남을 뜻합니다. 따라서 II-2는 2세대의 형질이 나타난 여성입니다.",
-        wrongExplanations:[
-          "로마 숫자와 도형 모양을 각각 확인하세요.",
-          "원의 내부가 채워져 있는지 확인하세요.",
-          "",
-          "사각형과 원을 구별하세요. 기호는 능력이나 가치를 뜻하지 않습니다."
-        ],
+        wrongExplanations:["로마 숫자와 도형 모양을 각각 확인하세요.","원의 내부가 채워져 있는지 확인하세요.","","사각형과 원을 구별하세요. 기호는 능력이나 가치를 뜻하지 않습니다."],
         concept:"가계도 기호와 세대·개인 번호",
         card:"로마 숫자는 세대, 아라비아 숫자는 해당 세대의 개인 번호입니다. 기호의 의미는 아래 범례를 기준으로 읽습니다.",
         hint:"번호, 모양, 내부 채움의 세 가지 정보를 따로 읽은 뒤 합쳐 보세요."
       },
       {
-        id:"pedigree-02",
-        room:"pedigree",
-        type:"person",
-        pedigree:"B",
+        id:"pedigree-02",room:"pedigree",type:"person",pedigree:"B",
         question:"아래 가상 가계도에서 조사하는 형질이 나타난 사람을 직접 선택하세요.",
         answer:"II-2",
         explanation:"II-2의 사각형만 내부가 채워져 있습니다. 도형의 채움은 이 가계도에서 조사하는 형질의 발현을 나타내며, 질환의 진단이나 개인의 가치를 의미하지 않습니다.",
         wrong:"도형의 성별 표시가 아니라 내부 채움 여부를 기준으로 골라야 합니다.",
-        concept:"가계도에서 표현형 읽기",
-        card:MODEL_NOTE,
+        concept:"가계도에서 표현형 읽기",card:MODEL_NOTE,
         hint:"범례의 ‘형질이 나타남’ 표시와 같은 도형을 찾아보세요."
       },
       {
-        id:"pedigree-03",
-        room:"pedigree",
-        type:"blanks",
-        pedigree:"B",
+        id:"pedigree-03",room:"pedigree",type:"blanks",pedigree:"B",
         question:"형질은 상염색체 열성 r에 의해 rr일 때만 나타난다고 가정합니다. 새 돌연변이는 없고, 형질이 없는 두 부모에게서 rr인 자녀가 태어났습니다. I-1과 I-2의 유전자형을 각각 고르세요.",
-        slots:["I-1의 유전자형","I-2의 유전자형"],
-        choices:["RR","Rr","rr"],
-        answer:["Rr","Rr"],
+        slots:["I-1의 유전자형","I-2의 유전자형"],choices:["RR","Rr","rr"],answer:["Rr","Rr"],
         explanation:"rr인 자녀는 각 부모에게서 r을 하나씩 받았습니다. 두 부모는 형질이 나타나지 않으므로 rr은 아닙니다. 따라서 두 부모 모두 Rr입니다. 열성 대립유전자는 형질이 나타나지 않는 개인에게도 남아 전달될 수 있습니다.",
         wrong:"자녀에게 필요한 대립유전자와 부모에게 형질이 나타나지 않는다는 조건을 함께 적용하세요.",
         concept:"상염색체 열성 유전 · 부모 유전자형 추론",
@@ -1839,88 +951,48 @@
         hint:"자녀의 두 r이 각각 어디에서 왔는지 거꾸로 추적해 보세요."
       },
       {
-        id:"pedigree-04",
-        room:"pedigree",
-        type:"single",
-        pedigree:"C",
+        id:"pedigree-04",room:"pedigree",type:"single",pedigree:"C",
         question:"상염색체 우성 T가 하나 이상 있으면 형질이 반드시 나타나는 가상 모형입니다. 새 돌연변이는 없습니다. 형질이 있는 I-1과 형질이 없는 I-2 사이에 형질이 없는 II-1이 있습니다. I-1의 유전자형은?",
-        choices:["TT","Tt","tt","TT와 Tt 중 구별할 수 없음"],
-        answer:1,
+        choices:["TT","Tt","tt","TT와 Tt 중 구별할 수 없음"],answer:1,
         explanation:"I-2와 II-1은 형질이 없으므로 tt입니다. II-1은 I-1에게서도 t를 받았습니다. I-1은 형질이 있으므로 T도 가지고 있어야 하며, 따라서 Tt입니다.",
-        wrongExplanations:[
-          "그 유전자형이 형질이 없는 자녀에게 필요한 대립유전자를 줄 수 있는지 확인하세요.",
-          "",
-          "I-1에게 형질이 나타난다는 조건을 반영해야 합니다.",
-          "부모의 표현형뿐 아니라 형질이 없는 자녀의 정보도 사용하세요."
-        ],
+        wrongExplanations:["그 유전자형이 형질이 없는 자녀에게 필요한 대립유전자를 줄 수 있는지 확인하세요.","","I-1에게 형질이 나타난다는 조건을 반영해야 합니다.","부모의 표현형뿐 아니라 형질이 없는 자녀의 정보도 사용하세요."],
         concept:"상염색체 우성 유전과 자녀 정보",
         card:"이 문항에서는 완전 우성이며 형질의 침투도가 100%라고 단순화합니다. 형질이 없으면 tt입니다.",
         hint:"형질이 없는 자녀의 유전자형부터 정하고, 각 부모에게서 무엇을 받았는지 살펴보세요."
       },
       {
-        id:"pedigree-05",
-        room:"pedigree",
-        type:"multi",
+        id:"pedigree-05",room:"pedigree",type:"multi",
         question:"상염색체 열성 형질에서 rr일 때만 형질이 나타납니다. Rr × Rr인 부모 사이에서 형질이 나타나지 않은 자녀의 가능한 유전자형을 모두 고르세요.",
-        choices:["RR","Rr","rr"],
-        answer:[0,1],
+        choices:["RR","Rr","rr"],answer:[0,1],
         explanation:"Rr × Rr에서는 RR, Rr, rr이 가능합니다. 이 중 형질이 없는 자녀는 RR 또는 Rr입니다. 표현형만으로 두 후보 중 하나를 확정할 수는 없습니다.",
-        wrongExplanations:[
-          "",
-          "",
-          "이 모형에서 rr일 때의 표현형을 조건과 대조해 보세요."
-        ],
+        wrongExplanations:["","","이 모형에서 rr일 때의 표현형을 조건과 대조해 보세요."],
         concept:"가능한 유전자형의 범위",
         card:"정보가 부족하면 유전자형이 하나로 결정되지 않을 수 있습니다. 가능한 후보를 모두 남겨 두는 것이 올바른 추론입니다.",
         hint:"먼저 가능한 모든 조합을 적고, ‘형질이 없음’과 맞지 않는 조합을 제외하세요."
       },
-
       {
-        id:"blood-01",
-        room:"blood",
-        type:"multi",
+        id:"blood-01",room:"blood",type:"multi",
         question:"일반적인 ABO 유전 모형에서 A형 표현형에 해당할 수 있는 유전자형을 모두 고르세요.",
-        choices:["IᴬIᴬ","Iᴬi","IᴬIᴮ","Iᴮi","ii"],
-        answer:[0,1],
+        choices:["IᴬIᴬ","Iᴬi","IᴬIᴮ","Iᴮi","ii"],answer:[0,1],
         explanation:"A형의 유전자형은 IᴬIᴬ 또는 Iᴬi입니다. IᴬIᴮ는 AB형, Iᴮi는 B형, ii는 O형입니다. 이 활동은 드문 변이 등을 제외한 학교 교육용 모형입니다.",
-        wrongExplanations:[
-          "",
-          "",
-          "Iᴬ와 Iᴮ가 함께 있을 때의 공동우성을 확인하세요.",
-          "해당 조합에서 어떤 ABO 대립유전자가 표현되는지 살펴보세요.",
-          "이 조합에는 Iᴬ가 없습니다."
-        ],
+        wrongExplanations:["","","Iᴬ와 Iᴮ가 함께 있을 때의 공동우성을 확인하세요.","해당 조합에서 어떤 ABO 대립유전자가 표현되는지 살펴보세요.","이 조합에는 Iᴬ가 없습니다."],
         concept:"ABO 유전자형과 표현형",
         card:"ABO 모형에는 Iᴬ, Iᴮ, i 세 대립유전자가 있습니다. 한 개인은 이 중 두 개를 가지며, Iᴬ와 Iᴮ는 서로 공동우성이고 i에 대해 각각 우성입니다.",
         hint:"A형이 되려면 어떤 대립유전자가 필요하고 어떤 대립유전자는 함께 있을 수 없는지 생각하세요."
       },
       {
-        id:"blood-02",
-        room:"blood",
-        type:"single",
+        id:"blood-02",room:"blood",type:"single",
         question:"ABO 대립유전자 사이의 관계를 바르게 설명한 것은 무엇인가요?",
-        choices:[
-          "Iᴬ가 Iᴮ에 대해 완전 우성이다.",
-          "i는 다음 세대로 전달되지 않는다.",
-          "IᴬIᴮ는 O형 표현형을 보인다.",
-          "Iᴬ와 Iᴮ는 공동우성이며, 각각 i에 대해 우성이다."
-        ],
+        choices:["Iᴬ가 Iᴮ에 대해 완전 우성이다.","i는 다음 세대로 전달되지 않는다.","IᴬIᴮ는 O형 표현형을 보인다.","Iᴬ와 Iᴮ는 공동우성이며, 각각 i에 대해 우성이다."],
         answer:3,
         explanation:"Iᴬ와 Iᴮ는 함께 있을 때 A와 B 항원 특성이 모두 나타나는 공동우성 관계입니다. Iᴬi는 A형, Iᴮi는 B형이며, ii는 O형입니다. i도 생식세포를 통해 전달됩니다.",
-        wrongExplanations:[
-          "두 대립유전자가 함께 있을 때 한쪽 특성만 나타나는지 생각해 보세요.",
-          "표현형에 드러나는 방식과 대립유전자의 전달 여부는 다릅니다.",
-          "공동우성인 두 대립유전자가 함께 있는 경우를 확인하세요.",
-          ""
-        ],
+        wrongExplanations:["두 대립유전자가 함께 있을 때 한쪽 특성만 나타나는지 생각해 보세요.","표현형에 드러나는 방식과 대립유전자의 전달 여부는 다릅니다.","공동우성인 두 대립유전자가 함께 있는 경우를 확인하세요.",""],
         concept:"공동우성과 열성",
         card:"공동우성은 이형접합에서 두 대립유전자의 특성이 모두 나타나는 관계입니다. 대립유전자가 사라지거나 섞여 없어지는 뜻이 아닙니다.",
         hint:"AB형의 유전자형을 떠올리고, 그 조합에서 A와 B의 특성이 어떻게 나타나는지 생각하세요."
       },
       {
-        id:"blood-03",
-        room:"blood",
-        type:"cards",
+        id:"blood-03",room:"blood",type:"cards",
         question:"부모 1은 AB형(IᴬIᴮ), 부모 2는 O형(ii)입니다. B형 자녀를 만드는 전달 조합이 되도록 각 부모의 생식세포 카드 한 장씩을 선택하세요.",
         slots:[
           {label:"부모 1 · IᴬIᴮ에서 전달",choices:["Iᴬ","Iᴮ"]},
@@ -1934,11 +1006,8 @@
         hint:"목표 혈액형에 필요한 대립유전자를 어느 부모가 제공할 수 있는지 찾아보세요."
       },
       {
-        id:"blood-04",
-        room:"blood",
-        type:"punnett",
+        id:"blood-04",room:"blood",type:"punnett",punnett:"blood",
         question:"부모 1이 Iᴬi, 부모 2가 Iᴮi일 때 가능한 자녀의 유전자형을 네 칸에 완성하세요. 각 생식세포의 생성 확률은 같습니다.",
-        punnett:"blood",
         explanation:"Iᴬ와 Iᴮ의 결합은 IᴬIᴮ, i와 Iᴮ는 Iᴮi, Iᴬ와 i는 Iᴬi, i와 i는 ii입니다. AB형·B형·A형·O형이 각각 1/4의 확률로 가능합니다.",
         wrong:"각 부모에게서 대립유전자 한 개씩을 받아야 합니다. 가로·세로 위치를 확인하세요.",
         concept:"ABO 퍼넷 사각형과 확률",
@@ -1946,81 +1015,40 @@
         hint:"표의 위치마다 위와 왼쪽에 적힌 대립유전자만 사용해 보세요."
       },
       {
-        id:"blood-05",
-        room:"blood",
-        type:"multi",
+        id:"blood-05",room:"blood",type:"multi",
         question:"Iᴬi × ii의 가상 ABO 조합에 대한 타당한 결론을 모두 고르세요.",
-        choices:[
-          "각 자녀가 O형일 확률은 1/2이다.",
-          "자녀가 A형이면 실제 친자 관계가 확정된다.",
-          "각 자녀가 A형일 확률은 1/2이다.",
-          "자녀가 두 명이면 반드시 A형 한 명, O형 한 명이다."
-        ],
+        choices:["각 자녀가 O형일 확률은 1/2이다.","자녀가 A형이면 실제 친자 관계가 확정된다.","각 자녀가 A형일 확률은 1/2이다.","자녀가 두 명이면 반드시 A형 한 명, O형 한 명이다."],
         answer:[0,2],
         explanation:"가능한 조합은 Iᴬi와 ii이며 각각 1/2입니다. 따라서 각 자녀의 A형·O형 확률은 각각 50%입니다. 두 자녀가 같은 혈액형일 수도 있으며, 혈액형만으로 실제 친자 관계를 확정할 수 없습니다.",
-        wrongExplanations:[
-          "",
-          "이 활동의 가능성 분석과 실제 친자 관계 확정을 구별하세요.",
-          "",
-          "확률은 각 출생에 적용되며, 소수 자녀의 결과를 일정한 비율로 보장하지 않습니다."
-        ],
-        concept:"ABO 자료 해석의 범위와 확률",
-        card:PROBABILITY_NOTE,
+        wrongExplanations:["","이 활동의 가능성 분석과 실제 친자 관계 확정을 구별하세요.","","확률은 각 출생에 적용되며, 소수 자녀의 결과를 일정한 비율로 보장하지 않습니다."],
+        concept:"ABO 자료 해석의 범위와 확률",card:PROBABILITY_NOTE,
         hint:"가능한 조합의 확률을 계산하는 문장과, 실제 결과를 단정하는 문장을 구별하세요."
       },
-
       {
-        id:"sex-01",
-        room:"sex",
-        type:"single",
+        id:"sex-01",room:"sex",type:"single",
         question:"단순화한 X 염색체 연관 유전 모형에서 XᴺY인 부모가 만드는 성염색체 생식세포의 종류는 무엇인가요?",
-        choices:[
-          "Xᴺ만 가진다.",
-          "Y만 가진다.",
-          "Xᴺ를 가진 종류 또는 Y를 가진 종류이다.",
-          "모든 생식세포가 XᴺY를 함께 가진다."
-        ],
+        choices:["Xᴺ만 가진다.","Y만 가진다.","Xᴺ를 가진 종류 또는 Y를 가진 종류이다.","모든 생식세포가 XᴺY를 함께 가진다."],
         answer:2,
         explanation:"감수분열로 만들어지는 이 모형의 생식세포는 Xᴺ 또는 Y를 하나씩 가집니다. 일반적인 XX/XY 모형을 사용하는 것이며 성염색체만으로 개인의 모든 생물학적 특성을 설명하지 않습니다.",
-        wrongExplanations:[
-          "이 부모의 다른 성염색체가 생식세포로 분리될 가능성도 고려하세요.",
-          "이 부모의 다른 성염색체가 생식세포로 분리될 가능성도 고려하세요.",
-          "",
-          "생식세포가 만들어질 때 한 쌍의 염색체가 어떻게 분리되는지 생각해 보세요."
-        ],
+        wrongExplanations:["이 부모의 다른 성염색체가 생식세포로 분리될 가능성도 고려하세요.","이 부모의 다른 성염색체가 생식세포로 분리될 가능성도 고려하세요.","","생식세포가 만들어질 때 한 쌍의 염색체가 어떻게 분리되는지 생각해 보세요."],
         concept:"성염색체와 생식세포",
         card:"학교 교육용 일반적 XX/XY 모형입니다. 이 문항에서 N과 n은 X 염색체의 특정 위치에 있는 대립유전자이고 Y에는 대응 대립유전자가 없다고 가정합니다.",
         hint:"체세포의 한 쌍을 그대로 전달하는지, 쌍이 분리된 뒤 전달하는지 생각하세요."
       },
       {
-        id:"sex-02",
-        room:"sex",
-        type:"single",
+        id:"sex-02",room:"sex",type:"single",
         question:"n이 열성인 단순화한 X 연관 모형에서 XᴺXⁿ인 사람을 ‘보인자’라고 설명한 문장으로 적절한 것은?",
-        choices:[
-          "n을 가지고 있지 않다.",
-          "이 모형에서는 형질이 나타나지 않지만 n을 자녀에게 전달할 수 있다.",
-          "모든 자녀에게 n을 반드시 전달한다.",
-          "n을 가진 사람의 능력이나 가치가 낮다는 뜻이다."
-        ],
+        choices:["n을 가지고 있지 않다.","이 모형에서는 형질이 나타나지 않지만 n을 자녀에게 전달할 수 있다.","모든 자녀에게 n을 반드시 전달한다.","n을 가진 사람의 능력이나 가치가 낮다는 뜻이다."],
         answer:1,
         explanation:"이 단순화한 완전 열성 모형에서 XᴺXⁿ은 형질이 나타나지 않으면서 n을 전달할 수 있는 보인자입니다. 실제 X 연관 상태에서는 X 불활성화 등의 영향으로 양상이 더 다양할 수 있습니다. 유전적 상태는 개인의 가치와 관계없습니다.",
-        wrongExplanations:[
-          "유전자형에 적힌 두 대립유전자를 확인하세요.",
-          "",
-          "두 종류의 X 중 어떤 것이 생식세포에 들어갈지 고려하세요.",
-          "유전적 상태를 개인의 능력이나 가치에 연결할 수는 없습니다."
-        ],
+        wrongExplanations:["유전자형에 적힌 두 대립유전자를 확인하세요.","","두 종류의 X 중 어떤 것이 생식세포에 들어갈지 고려하세요.","유전적 상태를 개인의 능력이나 가치에 연결할 수는 없습니다."],
         concept:"X 연관 열성 모형의 보인자",
         card:"이 문항은 완전 열성과 단순화한 발현을 가정합니다. 실제 질환의 증상과 진단은 이 학습 모형보다 복잡합니다.",
         hint:"대립유전자를 ‘가지고 있음’, 형질이 ‘나타남’, 자녀에게 ‘전달함’을 나누어 생각하세요."
       },
       {
-        id:"sex-03",
-        room:"sex",
-        type:"punnett",
+        id:"sex-03",room:"sex",type:"punnett",punnett:"sex",
         question:"XᴺXⁿ인 부모 1과 XᴺY인 부모 2의 가능한 자녀 유전자형을 완성하세요. n은 열성이며 이 모형에서 Y에는 대응 대립유전자가 없습니다.",
-        punnett:"sex",
         explanation:"부모 1의 Xᴺ 또는 Xⁿ과 부모 2의 Xᴺ 또는 Y가 결합합니다. XᴺXᴺ, XᴺXⁿ, XᴺY, XⁿY가 각각 1/4입니다. 이 단순화한 모형에서 조사 형질이 나타나는 XⁿY는 전체 자녀 중 1/4입니다.",
         wrong:"X에 붙은 대립유전자 표시를 지우지 말고, 각 부모에게서 온 염색체 하나씩을 조합하세요.",
         concept:"X 연관 유전의 퍼넷 사각형",
@@ -2028,60 +1056,31 @@
         hint:"윗줄의 X와 왼쪽의 X 또는 Y를 한 개씩 사용하고, N·n 표시도 함께 옮기세요."
       },
       {
-        id:"sex-04",
-        room:"sex",
-        type:"multi",
+        id:"sex-04",room:"sex",type:"multi",
         question:"XᴺXⁿ × XⁿY인 가상 부모 조합에서 가능한 자녀의 유전자형을 모두 고르세요. 각 부모에게서 성염색체를 하나씩 받습니다.",
-        choices:["XᴺXⁿ","XⁿXⁿ","XᴺY","XⁿY","YY"],
-        answer:[0,1,2,3],
+        choices:["XᴺXⁿ","XⁿXⁿ","XᴺY","XⁿY","YY"],answer:[0,1,2,3],
         explanation:"부모 1은 Xᴺ 또는 Xⁿ, 부모 2는 Xⁿ 또는 Y를 전달합니다. 네 조합 XᴺXⁿ, XⁿXⁿ, XᴺY, XⁿY가 가능합니다. 부모 1은 Y를 전달할 수 없으므로 YY는 불가능합니다.",
-        wrongExplanations:[
-          "",
-          "",
-          "",
-          "",
-          "각 부모가 실제로 가진 성염색체만 전달할 수 있는지 확인하세요."
-        ],
+        wrongExplanations:["","","","","각 부모가 실제로 가진 성염색체만 전달할 수 있는지 확인하세요."],
         concept:"전달 가능한 성염색체 조합",
         card:"앞 문항과 부모 2의 유전자형이 다릅니다. 각 문제에 제시된 부모 자료만으로 독립적으로 판단하세요.",
         hint:"부모별 생식세포 목록을 먼저 적고 한쪽에서 하나씩 짝지어 보세요."
       },
       {
-        id:"sex-05",
-        room:"sex",
-        type:"single",
+        id:"sex-05",room:"sex",type:"single",
         question:"일반적인 XX/XY 모형에서 XᴺY인 부모 2가 자녀에게 전달하는 성염색체를 바르게 설명한 것은?",
-        choices:[
-          "모든 자녀에게 Xᴺ를 전달한다.",
-          "XY 자녀에게 Xᴺ를 전달한다.",
-          "이 전달 정보만으로 자녀의 모든 생물학적 특성을 알 수 있다.",
-          "XX 자녀에게 Xᴺ를, XY 자녀에게 Y를 전달한다."
-        ],
+        choices:["모든 자녀에게 Xᴺ를 전달한다.","XY 자녀에게 Xᴺ를 전달한다.","이 전달 정보만으로 자녀의 모든 생물학적 특성을 알 수 있다.","XX 자녀에게 Xᴺ를, XY 자녀에게 Y를 전달한다."],
         answer:3,
         explanation:"이 조합에서 부모 1은 X를, 부모 2는 Xᴺ 또는 Y를 전달합니다. XX 자녀는 부모 2의 Xᴺ를, XY 자녀는 부모 2의 Y를 받습니다. 이는 일반적 학교 모형이며 개인의 모든 특성이나 성 정체성을 설명하는 것은 아닙니다.",
-        wrongExplanations:[
-          "부모 2가 전달할 수 있는 다른 성염색체도 생각해 보세요.",
-          "XY를 구성하는 두 염색체가 각각 어느 부모에서 왔는지 확인하세요.",
-          "성염색체 한 정보로 개인의 모든 특성을 결정하거나 설명할 수 없습니다.",
-          ""
-        ],
+        wrongExplanations:["부모 2가 전달할 수 있는 다른 성염색체도 생각해 보세요.","XY를 구성하는 두 염색체가 각각 어느 부모에서 왔는지 확인하세요.","성염색체 한 정보로 개인의 모든 특성을 결정하거나 설명할 수 없습니다.",""],
         concept:"X와 Y의 전달 경로와 모형의 한계",
         card:"이 활동에서는 생식세포와 성염색체의 전달만 단순화해 다룹니다. 실제 인간의 생물학적 다양성은 이 모형보다 넓습니다.",
         hint:"XX와 XY를 만드는 데 부모 2가 각각 어떤 염색체를 제공해야 하는지 생각하세요."
       },
-
       {
-        id:"final-01",
-        room:"final",
-        type:"blanks",
+        id:"final-01",room:"final",type:"blanks",
         question:"용어를 바르게 연결하여 학습 자료의 빈칸을 완성하세요.",
-        slots:[
-          "기능적 산물의 생성에 관여하는 DNA 구간",
-          "Rr처럼 대립유전자 조합을 나타낸 것",
-          "특정 형질의 발현처럼 관찰되는 특성"
-        ],
-        choices:["유전자","유전자형","표현형","생식세포"],
-        answer:["유전자","유전자형","표현형"],
+        slots:["기능적 산물의 생성에 관여하는 DNA 구간","Rr처럼 대립유전자 조합을 나타낸 것","특정 형질의 발현처럼 관찰되는 특성"],
+        choices:["유전자","유전자형","표현형","생식세포"],answer:["유전자","유전자형","표현형"],
         explanation:"유전자는 DNA의 기능적 구간, 유전자형은 대립유전자 조합, 표현형은 관찰되는 특성입니다. 표현형에는 환경 등의 영향도 관여하므로 모든 특성이 하나의 유전자형만으로 정해지는 것은 아닙니다.",
         wrong:"DNA의 구간, 대립유전자 조합, 관찰되는 결과 중 어떤 수준의 설명인지 구별하세요.",
         concept:"유전 용어의 연결",
@@ -2089,10 +1088,7 @@
         hint:"기호로 적은 조합과 실제로 관찰하는 특성을 나누어 보세요."
       },
       {
-        id:"final-02",
-        room:"final",
-        type:"cards",
-        pedigree:"C",
+        id:"final-02",room:"final",type:"cards",pedigree:"C",
         question:"이 가계도에서 D가 있으면 형질이 반드시 나타나는 상염색체 우성 모형을 가정합니다. 새 돌연변이는 없습니다. 형질이 없는 II-1이 있다는 사실을 이용해 I-1과 I-2의 유전자형 카드를 각각 고르세요.",
         slots:[
           {label:"I-1 · 형질 있음",choices:["DD","Dd","dd"]},
@@ -2106,54 +1102,31 @@
         hint:"형질이 없는 사람의 유전자형부터 정하면 형질이 있는 부모의 후보를 줄일 수 있습니다."
       },
       {
-        id:"final-03",
-        room:"final",
-        type:"multi",
+        id:"final-03",room:"final",type:"multi",
         question:"A가 a에 대해 완전 우성인 가상 모형에서 Aa × aa인 부모 사이에 우성 표현형의 자녀가 태어났습니다. 이 자녀에게 가능한 유전자형을 모두 고르세요.",
-        choices:["AA","Aa","aa"],
-        answer:[1],
+        choices:["AA","Aa","aa"],answer:[1],
         explanation:"aa인 부모는 a만 줄 수 있으므로 자녀는 AA가 될 수 없습니다. 우성 표현형이라는 조건에 맞으려면 A도 필요하므로, 가능한 유전자형은 Aa 하나입니다. ‘모두 선택’ 문제에서도 정답이 한 개일 수 있습니다.",
-        wrongExplanations:[
-          "부모 중 한 명이 a만 전달할 수 있다는 조건을 적용하세요.",
-          "",
-          "자녀가 우성 표현형이라는 조건과 대조하세요."
-        ],
+        wrongExplanations:["부모 중 한 명이 a만 전달할 수 있다는 조건을 적용하세요.","","자녀가 우성 표현형이라는 조건과 대조하세요."],
         concept:"부모의 전달 조건으로 후보 줄이기",
         card:"우성 표현형이라고 언제나 AA와 Aa가 모두 가능한 것은 아닙니다. 부모 자료가 추가되면 후보가 좁아질 수 있습니다.",
         hint:"부모가 줄 수 없는 대립유전자 조합을 먼저 제외해 보세요."
       },
       {
-        id:"final-04",
-        room:"final",
-        type:"inference",
+        id:"final-04",room:"final",type:"inference",
         question:"일반적인 ABO 모형에서 IᴬIᴮ × ii인 부모 사이에 AB형 자녀가 태어날 확률은 얼마일까요? 드문 변이 등은 고려하지 않습니다.",
-        choices:["1/2 (50%)","1/4 (25%)","0%","1 (100%)"],
-        answer:2,
+        choices:["1/2 (50%)","1/4 (25%)","0%","1 (100%)"],answer:2,
         explanation:"부모 1은 Iᴬ 또는 Iᴮ, 부모 2는 i만 전달합니다. 가능한 자녀는 Iᴬi(A형) 또는 Iᴮi(B형)이므로 IᴬIᴮ(AB형)의 확률은 0%입니다. 이 모형의 가능성만으로 실제 친자 관계를 확정할 수 없습니다.",
-        wrongExplanations:[
-          "부모의 표현형 이름을 그대로 자녀에게 나누는 것이 아니라 대립유전자를 하나씩 전달합니다.",
-          "네 가지 표현형이 모든 부모 조합에서 같은 확률로 생기는 것은 아닙니다.",
-          "",
-          "두 대립유전자가 각각 어느 부모에서 와야 하는지 확인하세요."
-        ],
+        wrongExplanations:["부모의 표현형 이름을 그대로 자녀에게 나누는 것이 아니라 대립유전자를 하나씩 전달합니다.","네 가지 표현형이 모든 부모 조합에서 같은 확률로 생기는 것은 아닙니다.","","두 대립유전자가 각각 어느 부모에서 와야 하는지 확인하세요."],
         concept:"ABO 부모 조합으로 불가능한 경우 판별",
         card:"A형은 IᴬIᴬ 또는 Iᴬi, B형은 IᴮIᴮ 또는 Iᴮi, AB형은 IᴬIᴮ, O형은 ii입니다.",
         hint:"AB형에 필요한 두 대립유전자를 두 부모가 각각 제공할 수 있는지 확인하세요."
       },
       {
-        id:"final-05",
-        room:"final",
-        type:"inference",
+        id:"final-05",room:"final",type:"inference",
         question:"XᴺXⁿ × XᴺY인 가상 부모 조합입니다. n이 열성이고 Y에는 대응 대립유전자가 없습니다. 자녀가 XY라는 조건이 주어졌을 때, 그 자녀가 XⁿY일 확률은?",
-        choices:["1/4 (25%)","1/2 (50%)","3/4 (75%)","1 (100%)"],
-        answer:1,
+        choices:["1/4 (25%)","1/2 (50%)","3/4 (75%)","1 (100%)"],answer:1,
         explanation:"XY 자녀라는 조건에서는 부모 2가 Y를 전달한 경우만 봅니다. 이때 부모 1이 Xᴺ 또는 Xⁿ을 줄 확률은 각각 1/2이므로 XⁿY일 조건부 확률은 1/2입니다. 전체 자녀 중 XⁿY인 확률 1/4과는 분모가 다릅니다.",
-        wrongExplanations:[
-          "전체 자녀에 대한 확률과 XY 자녀로 범위를 좁힌 확률의 분모를 구별하세요.",
-          "",
-          "XY인 자녀가 부모 1에게 받을 수 있는 두 종류의 X를 비교하세요.",
-          "XY라는 사실만으로 어느 X 대립유전자를 받았는지가 정해지지는 않습니다."
-        ],
+        wrongExplanations:["전체 자녀에 대한 확률과 XY 자녀로 범위를 좁힌 확률의 분모를 구별하세요.","","XY인 자녀가 부모 1에게 받을 수 있는 두 종류의 X를 비교하세요.","XY라는 사실만으로 어느 X 대립유전자를 받았는지가 정해지지는 않습니다."],
         concept:"X 연관 유전과 조건부 확률",
         card:"이 문항은 ‘전체 자녀’가 아니라 ‘XY인 자녀 중’의 확률을 묻습니다. 각 출생은 독립이며 실제 가족의 결과를 단정하지 않습니다.",
         hint:"XY라는 조건에 맞는 조합만 남긴 뒤 그 안에서 비율을 계산하세요."
@@ -2166,18 +1139,7 @@
     }));
 
     const byId = new Map(questions.map(q => [q.id,q]));
-
-    const ALLELE_ORDER = {
-      P:0,
-      p:1,
-      "Iᴬ":2,
-      "Iᴮ":3,
-      i:4,
-      "Xᴺ":5,
-      "Xⁿ":6,
-      Y:7
-    };
-
+    const ALLELE_ORDER = {P:0,p:1,"Iᴬ":2,"Iᴮ":3,i:4,"Xᴺ":5,"Xⁿ":6,Y:7};
     const combine = (a,b) =>
       [a,b].sort((x,y) => ALLELE_ORDER[x] - ALLELE_ORDER[y]).join("");
 
@@ -2188,41 +1150,30 @@
         : q.answer;
     }
 
-    /* 복수 선택은 순서와 무관하지만 표의 칸 순서는 유지합니다. */
     function grade(q,value){
       const expected = correctAnswer(q);
-
       if(Array.isArray(expected)){
-        if(!Array.isArray(value) || value.length !== expected.length){
-          return false;
-        }
-
+        if(!Array.isArray(value) || value.length !== expected.length) return false;
         if(q.type === "multi"){
           return new Set(value).size === value.length &&
             expected.every(v => value.includes(v));
         }
-
         return expected.every(
           (v,i) => typeof v === typeof value[i] && v === value[i]
         );
       }
-
       return typeof expected === typeof value && expected === value;
     }
 
     function phenotype(genotype,model){
       if(model === "simple"){
-        return genotype.includes("P")
-          ? "우성 표현형"
-          : "열성 표현형";
+        return genotype.includes("P") ? "우성 표현형" : "열성 표현형";
       }
-
       if(model === "abo"){
         return genotype.includes("Iᴬ")
           ? (genotype.includes("Iᴮ") ? "AB형" : "A형")
           : (genotype.includes("Iᴮ") ? "B형" : "O형");
       }
-
       return genotype.includes("Xⁿ") && !genotype.includes("Xᴺ")
         ? "조사 형질 나타남"
         : "조사 형질 나타나지 않음";
@@ -2239,11 +1190,7 @@
         keys:[],
         openedDoors:[],
         score:0,
-        bonuses:{
-          rooms:[],
-          streakQuestionIds:[],
-          exit:false
-        },
+        bonuses:{rooms:[],streakQuestionIds:[],exit:false},
         streak:0,
         reviewNotes:[],
         progress:0,
@@ -2257,14 +1204,12 @@
         const points = attempt === 1 ? 100 : attempt === 2 ? 70 : 40;
         return sum + Math.max(0,points - (s.hints[id] ? 20 : 0));
       },0);
-
-      return base +
-        s.bonuses.rooms.length * 200 +
+      return base + s.bonuses.rooms.length * 200 +
         s.bonuses.streakQuestionIds.length * 50 +
         (s.bonuses.exit ? 500 : 0);
     }
 
-    /* 열쇠와 점수는 완료 기록에서 재계산하여 중복 지급을 막습니다. */
+    /* 완료 기록을 기준으로 보상을 재계산합니다. */
     function derive(s){
       s.bonuses = {
         ...s.bonuses,
@@ -2275,12 +1220,10 @@
         ).map(r => r.id),
         exit:s.openedDoors.includes("exit")
       };
-
       s.keys = questions
         .filter(q => s.completedQuestions.includes(q.id))
         .map(q => {
           const r = ROOMS.find(r => r.id === q.room);
-
           return {
             id:q.keyId,
             room:q.room,
@@ -2293,97 +1236,63 @@
               : s.openedDoors.includes(q.room)
           };
         });
-
       s.progress = Math.round(s.keys.length / questions.length * 100);
       s.score = calculateScore(s);
       return s;
     }
 
     function normalize(raw){
-      if(
-        !raw ||
-        typeof raw !== "object" ||
-        Array.isArray(raw) ||
-        raw.version !== VERSION
-      ){
+      if(!raw || typeof raw !== "object" || Array.isArray(raw) || raw.version !== VERSION){
         throw new Error("version");
       }
-
       const s = initialState();
       s.started = raw.started === true;
-
       s.completedQuestions = [...new Set(
-        (Array.isArray(raw.completedQuestions)
-          ? raw.completedQuestions
-          : []
-        ).filter(id => byId.has(id))
+        (Array.isArray(raw.completedQuestions) ? raw.completedQuestions : [])
+          .filter(id => byId.has(id))
       )];
-
       for(const q of questions){
         const a = Number(raw.attempts?.[q.id]);
-
         if(Number.isFinite(a) && a >= 1){
           s.attempts[q.id] = Math.min(100000,Math.floor(a));
         }else if(s.completedQuestions.includes(q.id)){
           s.attempts[q.id] = 1;
         }
-
-        if(raw.hints?.[q.id] === true){
-          s.hints[q.id] = true;
-        }
+        if(raw.hints?.[q.id] === true) s.hints[q.id] = true;
       }
-
-      const doors = Array.isArray(raw.openedDoors)
-        ? raw.openedDoors
-        : [];
-
+      const doors = Array.isArray(raw.openedDoors) ? raw.openedDoors : [];
       for(const r of ROOMS){
-        const complete = questions
-          .filter(q => q.room === r.id)
+        const complete = questions.filter(q => q.room === r.id)
           .every(q => s.completedQuestions.includes(q.id));
-
         if(doors.includes(r.id) && complete){
           s.openedDoors.push(r.id);
         }else{
           break;
         }
       }
-
       if(s.openedDoors.length === 5 && doors.includes("exit")){
         s.openedDoors.push("exit");
       }
-
       s.currentRoom = s.openedDoors.includes("exit")
         ? "results"
         : ROOMS[s.openedDoors.length]?.id || "exit";
-
       s.bonuses.streakQuestionIds = [...new Set(
         (Array.isArray(raw.bonuses?.streakQuestionIds)
-          ? raw.bonuses.streakQuestionIds
-          : []
+          ? raw.bonuses.streakQuestionIds : []
         ).filter(id =>
-          s.completedQuestions.includes(id) &&
-          s.attempts[id] === 1
+          s.completedQuestions.includes(id) && s.attempts[id] === 1
         )
       )];
-
       s.streak = Number.isInteger(raw.streak)
-        ? Math.max(0,Math.min(2,raw.streak))
-        : 0;
-
-      s.reviewNotes = (
-        Array.isArray(raw.reviewNotes) ? raw.reviewNotes : []
-      )
+        ? Math.max(0,Math.min(2,raw.streak)) : 0;
+      s.reviewNotes = (Array.isArray(raw.reviewNotes) ? raw.reviewNotes : [])
         .filter(n => n && byId.has(n.questionId))
         .map(n => ({
           questionId:n.questionId,
           answer:Array.isArray(n.answer)
-            ? n.answer.map(v =>
-                typeof v === "number" ? v : String(v).slice(0,100)
-              )
+            ? n.answer.map(v => typeof v === "number" ? v : String(v).slice(0,100))
             : typeof n.answer === "number"
-              ? n.answer
-              : String(n.answer ?? "").slice(0,100),
+              ? n.answer : String(n.answer ?? "").slice(0,100),
           reason:String(
             n.reason || "선택한 답과 문제의 조건을 다시 확인하세요."
           ).slice(0,1000),
@@ -2392,11 +1301,9 @@
         .filter((n,i,a) =>
           a.findIndex(x => x.questionId === n.questionId) === i
         );
-
       if(typeof raw.settings?.soundEnabled === "boolean"){
         s.settings.soundEnabled = raw.settings.soundEnabled;
       }
-
       return derive(s);
     }
 
@@ -2406,40 +1313,23 @@
     function loadState(){
       try{
         const text = localStorage.getItem(SAVE_KEY);
-
-        if(!text){
-          if(localStorage.getItem("geneticsEscapeSave")){
-            loadNotice =
-              "문항이 바뀐 새 버전입니다. 이전 버전의 기록은 그대로 두고 새 기록으로 시작합니다.";
-          }
-
-          return derive(initialState());
-        }
-
+        if(!text) return derive(initialState());
         const s = normalize(JSON.parse(text));
         hasSave = s.started;
         return s;
       }catch(error){
-        loadNotice =
-          "저장 기록을 읽을 수 없어 이 버전을 초기화했습니다. 브라우저의 저장 차단 설정도 확인해 주세요.";
-
+        loadNotice = "진행 기록을 불러오지 못했습니다. 새 활동으로 시작해 주세요.";
         try{
           localStorage.removeItem(SAVE_KEY);
         }catch(ignore){}
-
         return derive(initialState());
       }
     }
 
     let state = loadState();
-
     const ui = {
-      busy:false,
-      active:null,
-      returnFocus:null,
-      toastTimer:0,
-      audio:null,
-      audioReady:false
+      busy:false,active:null,returnFocus:null,
+      toastTimer:0,audio:null,audioReady:false
     };
 
     function persist(){
@@ -2448,9 +1338,7 @@
         hasSave = state.started;
         return true;
       }catch(error){
-        toast(
-          "자동 저장을 사용할 수 없습니다. 비공개 모드·저장 공간 설정을 확인해 주세요."
-        );
+        toast("자동 저장을 사용할 수 없습니다. 비공개 모드·저장 공간 설정을 확인해 주세요.");
         return false;
       }
     }
@@ -2467,65 +1355,40 @@
     function wrongReason(q,value){
       if(q.type === "multi"){
         const extra = value.filter(v => !q.answer.includes(v));
-
         if(extra.length){
           return extra.map(i =>
             q.wrongExplanations?.[i] ||
             "선택한 항목이 문제의 조건에 맞는지 확인하세요."
           ).join(" ");
         }
-
         return "선택한 내용만으로는 충분하지 않습니다. 조건에 맞지만 아직 고르지 않은 항목이 있는지 확인하세요.";
       }
-
-      if(
-        typeof value === "number" &&
-        q.wrongExplanations?.[value]
-      ){
+      if(typeof value === "number" && q.wrongExplanations?.[value]){
         return q.wrongExplanations[value];
       }
-
-      return q.wrong ||
-        "선택한 답을 문제의 조건과 다시 대조해 보세요.";
+      return q.wrong || "선택한 답을 문제의 조건과 다시 대조해 보세요.";
     }
 
-    /* 복습은 본 게임의 시도·점수·힌트·열쇠에 영향을 주지 않습니다. */
+    /* 복습 결과는 본 게임의 보상과 시도 횟수에 영향을 주지 않습니다. */
     function applySubmission(source,q,value,practice=false){
       const correct = grade(q,value);
-
-      if(
-        !practice &&
-        source.completedQuestions.includes(q.id)
-      ){
+      if(!practice && source.completedQuestions.includes(q.id)){
         return {next:source,correct:true,awarded:false};
       }
-
       const next = copyState(source);
-
       if(practice){
         if(correct){
           next.reviewNotes = next.reviewNotes.map(n =>
-            n.questionId === q.id
-              ? {...n,reviewComplete:true}
-              : n
+            n.questionId === q.id ? {...n,reviewComplete:true} : n
           );
         }
-
-        return {
-          next:derive(next),
-          correct,
-          awarded:false
-        };
+        return {next:derive(next),correct,awarded:false};
       }
-
       next.attempts[q.id] = (next.attempts[q.id] || 0) + 1;
-
       if(correct){
         next.completedQuestions.push(q.id);
-
         if(next.attempts[q.id] === 1){
           next.streak++;
-
           if(next.streak === 3){
             next.bonuses.streakQuestionIds.push(q.id);
             next.streak = 0;
@@ -2535,73 +1398,43 @@
         }
       }else{
         next.streak = 0;
-
         const note = {
-          questionId:q.id,
-          answer:value,
-          reason:wrongReason(q,value),
-          reviewComplete:false
+          questionId:q.id,answer:value,
+          reason:wrongReason(q,value),reviewComplete:false
         };
-
         next.reviewNotes = [
-          ...next.reviewNotes.filter(n => n.questionId !== q.id),
-          note
+          ...next.reviewNotes.filter(n => n.questionId !== q.id),note
         ];
       }
-
-      return {
-        next:derive(next),
-        correct,
-        awarded:correct
-      };
+      return {next:derive(next),correct,awarded:correct};
     }
 
     function advanceDoor(source){
-      const index = ROOMS.findIndex(
-        r => r.id === source.currentRoom
-      );
+      const index = ROOMS.findIndex(r => r.id === source.currentRoom);
       const next = copyState(source);
-
       if(index >= 0){
         const r = ROOMS[index];
-
-        const done = questions
-          .filter(q => q.room === r.id)
+        const done = questions.filter(q => q.room === r.id)
           .every(q => source.completedQuestions.includes(q.id));
-
         const keyCount = source.keys.filter(
           k => k.room === r.id && k.obtained
         ).length;
-
-        if(
-          !done ||
-          keyCount !== 5 ||
-          source.openedDoors.includes(r.id)
-        ){
+        if(!done || keyCount !== 5 || source.openedDoors.includes(r.id)){
           return null;
         }
-
         next.openedDoors.push(r.id);
         next.currentRoom = ROOMS[index + 1]?.id || "exit";
       }else if(source.currentRoom === "exit"){
-        const goldCount = source.keys.filter(
-          k => k.room === "final"
-        ).length;
-
-        if(
-          source.completedQuestions.length !== 25 ||
-          goldCount !== 5 ||
-          source.openedDoors.includes("exit")
-        ){
+        const goldCount = source.keys.filter(k => k.room === "final").length;
+        if(source.completedQuestions.length !== 25 ||
+           goldCount !== 5 || source.openedDoors.includes("exit")){
           return null;
         }
-
         next.openedDoors.push("exit");
         next.currentRoom = "results";
       }else{
         return null;
       }
-
       return derive(next);
     }
 
@@ -2613,173 +1446,92 @@
       const r = roomForHUD();
       const i = ROOMS.indexOf(r);
       const n = state.keys.filter(k => k.room === r.id).length;
-
-      $("roomName").textContent = state.currentRoom === "exit"
-        ? "학교 출구"
-        : r.name;
-
-      $("scoreValue").textContent =
-        `${state.score.toLocaleString()}점`;
-
-      $("keyLabel").textContent =
-        `${i + 1}교실 · ${r.key}`;
-
+      $("roomName").textContent = state.currentRoom === "exit" ? "학교 출구" : r.name;
+      $("scoreValue").textContent = `${state.score.toLocaleString()}점`;
+      $("keyLabel").textContent = `${i + 1}교실 · ${r.key}`;
       $("roomKeys").innerHTML = `${icon("key")}${n}/5개`;
-      $("totalKeys").innerHTML =
-        `${icon("key")}${state.keys.length}/25개`;
-
+      $("totalKeys").innerHTML = `${icon("key")}${state.keys.length}/25개`;
       $("progressValue").textContent = `${state.progress}%`;
       $("progressBar").style.width = `${state.progress}%`;
-
       $("hintValue").textContent =
         `${Object.values(state.hints).filter(Boolean).length}회`;
-
       $("roomGoal").textContent = state.currentRoom === "exit"
-        ? "황금 열쇠로 학교 출구를 열어 주세요."
-        : r.goal;
-
-      $("keySlots").innerHTML = Array.from(
-        {length:5},
-        (_,j) =>
-          `<span
-            class="key-slot ${j < n ? "obtained" : ""}"
-            aria-label="${esc(r.key)} ${j + 1}: ${
-              j < n ? "획득" : "아직 없음"
-            }">
-            ${icon("key")}
-          </span>`
-      ).join("");
-
-      document.querySelectorAll(
-        '[data-action="sound"]'
-      ).forEach(b => {
-        b.textContent = state.settings.soundEnabled
-          ? "소리 끄기"
-          : "소리 켜기";
-
-        b.setAttribute(
-          "aria-pressed",
-          String(state.settings.soundEnabled)
-        );
+        ? "황금 열쇠로 학교 출구를 열어 주세요." : r.goal;
+      $("keySlots").innerHTML = Array.from({length:5},(_,j) => `
+        <span class="key-slot ${j < n ? "obtained" : ""}"
+              aria-label="${esc(r.key)} ${j + 1}: ${j < n ? "획득" : "아직 없음"}">
+          ${icon("key")}
+        </span>
+      `).join("");
+      document.querySelectorAll('[data-action="sound"]').forEach(b => {
+        b.textContent = state.settings.soundEnabled ? "소리 끄기" : "소리 켜기";
+        b.setAttribute("aria-pressed",String(state.settings.soundEnabled));
       });
     }
 
     function updateStart(){
       $("continueButton").disabled = !hasSave;
-
-      if(loadNotice){
-        $("startNotice").hidden = false;
-        $("startNotice").textContent = loadNotice;
-      }
+      $("startNotice").hidden = !loadNotice;
+      $("startNotice").textContent = loadNotice;
     }
 
     function decoration(r){
-      const shelfRows = Array.from({length:3},(_,i) =>
-        `<div class="shelf-row">${
+      const shelfRows = Array.from({length:3},(_,i) => `
+        <div class="shelf-row">${
           r.theme.includes("lab") && i !== 1
             ? '<i class="bottle"></i><i class="bottle"></i><i class="bottle"></i>'
             : '<i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i>'
-        }</div>`
-      ).join("");
-
+        }</div>
+      `).join("");
       return `
         <div class="furniture window"></div>
         <div class="furniture clock"></div>
         <div class="furniture poster">
-          ${icon(r.art[0])}
-          <span>${esc(r.poster)}</span>
+          ${icon(r.art[0])}<span>${esc(r.poster)}</span>
         </div>
         <div class="furniture shelf">
-          ${shelfRows}
-          <span class="shelf-label">${esc(r.shelf)}</span>
+          ${shelfRows}<span class="shelf-label">${esc(r.shelf)}</span>
         </div>
         <div class="furniture front-bench">
           <span class="bench-books"></span>
-          ${
-            r.theme.includes("lab")
-              ? '<span class="sink"></span>'
-              : icon("book")
-          }
+          ${r.theme.includes("lab") ? '<span class="sink"></span>' : icon("book")}
         </div>
         <div class="furniture plant"><i></i><i></i><i></i></div>
         <div class="furniture floor-mark"></div>
         <div class="furniture floor-label">
-          ${
-            r.theme.includes("lab")
-              ? "가상 자료 · 교육용 모형"
-              : "창가에 놓인 학습 자료"
-          }
+          ${r.theme.includes("lab") ? "가상 자료 · 교육용 모형" : "창가에 놓인 학습 자료"}
         </div>`;
     }
 
     function activityMarkup(r,q,j,preview=false){
-      const done = !preview &&
-        state.completedQuestions.includes(q.id);
-
+      const done = !preview && state.completedQuestions.includes(q.id);
       const style = j
-        ? `left:${j % 2 === 1 ? 27 : 62}%;
-           top:${j < 3 ? 46 : 74}%;
-           width:27%;height:17%`
+        ? `left:${j % 2 === 1 ? 27 : 62}%;top:${j < 3 ? 46 : 74}%;width:27%;height:17%`
         : "";
-
-      const cards = r.id === "blood"
-        ? ["Iᴬ","i"]
-        : r.id === "sex"
-          ? ["X","Y"]
-          : r.id === "pedigree"
-            ? ["R","r"]
-            : r.id === "final"
-              ? ["D","d"]
-              : ["P","p"];
-
+      const cards = r.id === "blood" ? ["Iᴬ","i"]
+        : r.id === "sex" ? ["X","Y"]
+        : r.id === "pedigree" ? ["R","r"]
+        : r.id === "final" ? ["D","d"] : ["P","p"];
       const art = `
         <div class="table-art">
           ${icon(r.art[j])}
-          ${
-            j === 2
-              ? `<span class="mini-cards">
-                   <span>${cards[0]}</span>
-                   <span>${cards[1]}</span>
-                 </span>`
-              : j
-                ? '<span class="mini-paper"></span>'
-                : ""
-          }
+          ${j === 2
+            ? `<span class="mini-cards"><span>${cards[0]}</span><span>${cards[1]}</span></span>`
+            : j ? '<span class="mini-paper"></span>' : ""}
         </div>`;
-
       const seats = j
-        ? `<i class="seat s1"></i>
-           <i class="seat s2"></i>
-           <i class="seat s3"></i>
-           <i class="seat s4"></i>`
+        ? '<i class="seat s1"></i><i class="seat s2"></i><i class="seat s3"></i><i class="seat s4"></i>'
         : "";
-
       const tag = preview ? "div" : "button";
-
       return `
         <${tag}
-          class="activity ${j ? "worktable" : "board"} ${
-            done ? "complete" : "needs-work"
-          }"
+          class="activity ${j ? "worktable" : "board"} ${done ? "complete" : "needs-work"}"
           style="${style}"
-          ${
-            preview
-              ? 'aria-hidden="true"'
-              : `data-question="${q.id}"
-                 aria-label="${esc(r.labels[j])}, ${
-                   done ? "해결 완료" : "문제 조사"
-                 }"`
-          }>
-          ${seats}
-          ${art}
+          ${preview ? 'aria-hidden="true"'
+            : `data-question="${q.id}" aria-label="${esc(r.labels[j])}, ${done ? "해결 완료" : "문제 조사"}"`}>
+          ${seats}${art}
           <span class="object-label">${esc(r.labels[j])}</span>
-          ${
-            preview
-              ? ""
-              : `<span class="badge" aria-hidden="true">${
-                  done ? "✓" : "?"
-                }</span>`
-          }
+          ${preview ? "" : `<span class="badge" aria-hidden="true">${done ? "✓" : "?"}</span>`}
         </${tag}>`;
     }
 
@@ -2793,72 +1545,42 @@
             <button id="door" class="gate ready" data-door
                     aria-label="황금 열쇠 5개로 학교 출구 열기">
               <span class="gate-panel" aria-hidden="true"></span>
-              <span class="gate-panel right"
-                    aria-hidden="true"></span>
-              <span class="gate-label">
-                ${icon("lock")}출구 열기
-              </span>
+              <span class="gate-panel right" aria-hidden="true"></span>
+              <span class="gate-label">${icon("lock")}출구 열기</span>
             </button>
           </div>`;
         return;
       }
-
       const r = roomForHUD();
       const qs = questions.filter(q => q.room === r.id);
-      const ready = qs.every(q =>
-        state.completedQuestions.includes(q.id)
-      );
-
+      const ready = qs.every(q => state.completedQuestions.includes(q.id));
       $("roomStage").innerHTML = `
-        <div class="room ${r.theme}"
-             aria-label="${esc(r.name)}의 다섯 조사 장소">
+        <div class="room ${r.theme}" aria-label="${esc(r.name)}의 다섯 조사 장소">
           <div aria-hidden="true">${decoration(r)}</div>
           ${qs.map((q,j) => activityMarkup(r,q,j)).join("")}
-          <button
-            id="door"
-            class="room-door ${ready ? "ready" : ""}"
-            data-door
-            aria-label="${
-              r.id === "final"
-                ? "학교 출구로 이동"
-                : "다음 교실 문 조사"
-            }">
+          <button id="door" class="room-door ${ready ? "ready" : ""}" data-door
+            aria-label="${r.id === "final" ? "학교 출구로 이동" : "다음 교실 문 조사"}">
             ${icon("lock")}
-            <span>${
-              r.id === "final" ? "출구로" : "다음 교실"
-            }</span>
+            <span>${r.id === "final" ? "출구로" : "다음 교실"}</span>
             <span class="knob" aria-hidden="true"></span>
           </button>
         </div>`;
     }
 
     function markCompleted(q){
-      const b = document.querySelector(
-        `[data-question="${q.id}"]`
-      );
-
+      const b = document.querySelector(`[data-question="${q.id}"]`);
       if(b){
         b.classList.remove("needs-work");
         b.classList.add("complete");
         b.querySelector(".badge").textContent = "✓";
-
-        const position = questions
-          .filter(x => x.room === q.room)
-          .indexOf(q);
-
+        const position = questions.filter(x => x.room === q.room).indexOf(q);
         b.setAttribute(
-          "aria-label",
-          `${roomForHUD().labels[position]}, 해결 완료`
+          "aria-label",`${roomForHUD().labels[position]}, 해결 완료`
         );
       }
-
       const r = roomForHUD();
-
-      if(
-        questions.filter(x => x.room === r.id).every(x =>
-          state.completedQuestions.includes(x.id)
-        )
-      ){
+      if(questions.filter(x => x.room === r.id)
+        .every(x => state.completedQuestions.includes(x.id))){
         $("door")?.classList.add("ready");
       }
     }
@@ -2874,31 +1596,20 @@
         renderResults();
         return;
       }
-
       showScreen("game");
       renderRoom();
       updateHUD();
       $("roomStage").focus();
-
-      announce(
-        `${roomForHUD().name}. 다섯 학습 자료를 조사해 주세요.`
-      );
+      announce(`${roomForHUD().name}. 다섯 학습 자료를 조사해 주세요.`);
     }
 
     function openModal(title,html){
-      if(!$("modal").open){
-        ui.returnFocus = document.activeElement;
-      }
-
+      if(!$("modal").open) ui.returnFocus = document.activeElement;
       ui.active = null;
       $("modalTitle").textContent = title;
       $("modalBody").innerHTML = html;
       $("modalClose").disabled = false;
-
-      if(!$("modal").open){
-        $("modal").showModal();
-      }
-
+      if(!$("modal").open) $("modal").showModal();
       $("modalBody").scrollTop = 0;
       $("modal").scrollTop = 0;
       $("modalClose").focus();
@@ -2906,12 +1617,9 @@
 
     function closeModal(){
       if(ui.busy) return;
-
       ui.active = null;
       $("modal").close();
-
       const target = ui.returnFocus;
-
       if(target?.isConnected && !target.closest("[hidden]")){
         target.focus();
       }else if(!$("gameScreen").hidden){
@@ -2929,16 +1637,11 @@
           <button id="confirmNo">취소</button>
         </div>
       `);
-
-      $("confirmNo").addEventListener(
-        "click",closeModal,{once:true}
-      );
-
+      $("confirmNo").addEventListener("click",closeModal,{once:true});
       $("confirmYes").addEventListener("click",() => {
         closeModal();
         run();
       },{once:true});
-
       $("confirmNo").focus();
     }
 
@@ -2946,12 +1649,13 @@
       confirmAction(
         "새 활동 시작",
         state.started
-          ? "새로 시작하면 이 버전의 진행 기록과 복습 노트가 초기화됩니다. 처음부터 시작할까요?"
+          ? "새로 시작하면 진행 기록과 복습 노트가 초기화됩니다. 처음부터 시작할까요?"
           : "학교에서 진행되는 유전 학습 방탈출 활동이 시작되었습니다. 교실에 숨겨진 유전 문제를 해결하면 문을 열 수 있는 열쇠를 얻습니다. 모든 교실을 통과해 학교 밖으로 나가세요.",
         () => {
           const next = initialState();
           next.started = true;
           next.settings = {...state.settings};
+          loadNotice = "";
           commit(next);
           enterGame();
         }
@@ -2962,26 +1666,17 @@
       if(q.type === "punnett"){
         return Array.isArray(value)
           ? value.map((v,i) =>
-              `${Math.floor(i / 2) + 1}행 ${i % 2 + 1}열: ${v}`
-            ).join(" / ")
-          : "";
+            `${Math.floor(i / 2) + 1}행 ${i % 2 + 1}열: ${v}`
+          ).join(" / ") : "";
       }
-
       if(q.type === "multi"){
         return Array.isArray(value)
-          ? value.map(i =>
-              q.choices[i] || "선택 없음"
-            ).join(", ")
+          ? value.map(i => q.choices[i] || "선택 없음").join(", ")
           : "선택 없음";
       }
-
-      if(Array.isArray(value)){
-        return value.join(" / ");
-      }
-
+      if(Array.isArray(value)) return value.join(" / ");
       return typeof value === "number"
-        ? q.choices[value] || "선택 없음"
-        : String(value);
+        ? q.choices[value] || "선택 없음" : String(value);
     }
 
     function pedigreeMarkup(name,selectable=false){
@@ -2990,9 +1685,7 @@
         B:[false,false,false,true,false],
         C:[true,false,false,true,true]
       };
-
       const filled = patterns[name] || patterns.B;
-
       const people = [
         {id:"I-1",x:38,y:22,sex:"male"},
         {id:"I-2",x:62,y:22,sex:"female"},
@@ -3000,54 +1693,33 @@
         {id:"II-2",x:50,y:73,sex:"male"},
         {id:"II-3",x:80,y:73,sex:"female"}
       ];
-
       if(name === "A"){
         people[2].sex = "male";
         people[3].sex = "female";
         people[4].sex = "male";
       }
-
       return `
         <figure class="pedigree-figure">
           <div class="pedigree-canvas">
-            <svg class="pedigree-lines"
-                 viewBox="0 0 100 100"
-                 preserveAspectRatio="none"
-                 aria-hidden="true">
+            <svg class="pedigree-lines" viewBox="0 0 100 100"
+                 preserveAspectRatio="none" aria-hidden="true">
               <path d="M38 22H62M50 22V51M20 51H80M20 51V73M50 51V73M80 51V73"/>
             </svg>
             <span class="generation" style="top:15%">I</span>
             <span class="generation" style="top:66%">II</span>
             ${people.map((p,i) => {
-              const label =
-                `${p.id}, ${
-                  p.sex === "female" ? "여성" : "남성"
-                }, 형질 ${
-                  filled[i] ? "나타남" : "나타나지 않음"
-                }`;
-
+              const label = `${p.id}, ${p.sex === "female" ? "여성" : "남성"}, 형질 ${filled[i] ? "나타남" : "나타나지 않음"}`;
               const shape = `
-                <span class="symbol ${p.sex} ${
-                  filled[i] ? "affected" : ""
-                }" aria-hidden="true"></span>
+                <span class="symbol ${p.sex} ${filled[i] ? "affected" : ""}" aria-hidden="true"></span>
                 <span>${p.id}</span>`;
-
               return selectable
-                ? `<label class="person selectable"
-                          style="left:${p.x}%;top:${p.y}%">
-                    <input
-                      class="sr-only"
-                      type="radio"
-                      name="person"
-                      value="${p.id}"
-                      aria-label="${label}">
+                ? `<label class="person selectable" style="left:${p.x}%;top:${p.y}%">
+                    <input class="sr-only" type="radio" name="person"
+                           value="${p.id}" aria-label="${label}">
                     ${shape}
                   </label>`
-                : `<div class="person"
-                        style="left:${p.x}%;top:${p.y}%"
-                        aria-label="${label}">
-                    ${shape}
-                  </div>`;
+                : `<div class="person" style="left:${p.x}%;top:${p.y}%"
+                        aria-label="${label}">${shape}</div>`;
             }).join("")}
           </div>
           <figcaption class="pedigree-legend">
@@ -3062,7 +1734,6 @@
 
     function punnettMarkup(q){
       const p = PUNNETTS[q.punnett];
-
       return `
         <p class="small">
           부모 1: <strong>${p.parents[0]}</strong> ·
@@ -3071,25 +1742,18 @@
           세로 생식세포: ${p.rows.join(", ")}
         </p>
         <table class="punnett">
-          <caption class="sr-only">
-            부모 생식세포를 조합하는 퍼넷 사각형
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col">×</th>
-              ${p.columns.map(a =>
-                `<th scope="col">${a}</th>`
-              ).join("")}
-            </tr>
-          </thead>
+          <caption class="sr-only">부모 생식세포를 조합하는 퍼넷 사각형</caption>
+          <thead><tr>
+            <th scope="col">×</th>
+            ${p.columns.map(a => `<th scope="col">${a}</th>`).join("")}
+          </tr></thead>
           <tbody>
             ${p.rows.map((r,ri) => `
               <tr>
                 <th scope="row">${r}</th>
                 ${p.columns.map((c,ci) => `
                   <td data-cell="${ri * 2 + ci}">
-                    <select
-                      name="cell${ri * 2 + ci}"
+                    <select name="cell${ri * 2 + ci}"
                       aria-label="${ri + 1}행 ${ci + 1}열, ${r}와 ${c}의 조합">
                       <option value="">선택</option>
                       ${p.options.map(v =>
@@ -3106,14 +1770,8 @@
     }
 
     function inputMarkup(q){
-      if(q.type === "punnett"){
-        return punnettMarkup(q);
-      }
-
-      if(q.type === "person"){
-        return pedigreeMarkup(q.pedigree,true);
-      }
-
+      if(q.type === "punnett") return punnettMarkup(q);
+      if(q.type === "person") return pedigreeMarkup(q.pedigree,true);
       if(q.type === "blanks"){
         return q.slots.map((label,i) => `
           <label class="blank-row">
@@ -3127,7 +1785,6 @@
           </label>
         `).join("");
       }
-
       if(q.type === "cards"){
         return `
           <div class="card-slots">
@@ -3137,11 +1794,8 @@
                 <div class="allele-options">
                   ${s.choices.map(v => `
                     <label class="allele-card">
-                      <input
-                        class="sr-only"
-                        type="radio"
-                        name="slot${i}"
-                        value="${esc(v)}">
+                      <input class="sr-only" type="radio"
+                             name="slot${i}" value="${esc(v)}">
                       <span>${esc(v)}</span>
                     </label>
                   `).join("")}
@@ -3150,13 +1804,10 @@
             `).join("")}
           </div>`;
       }
-
       return q.choices.map((v,i) => `
         <label class="choice">
-          <input
-            type="${q.type === "multi" ? "checkbox" : "radio"}"
-            name="answer"
-            value="${i}">
+          <input type="${q.type === "multi" ? "checkbox" : "radio"}"
+                 name="answer" value="${i}">
           <span>${esc(v)}</span>
         </label>
       `).join("");
@@ -3164,73 +1815,40 @@
 
     function showQuestion(id,practice=false){
       if(ui.busy) return;
-
       const q = byId.get(id);
       if(!q) return;
-
       const r = ROOMS.find(r => r.id === q.room);
-
       if(!practice && state.completedQuestions.includes(id)){
-        const position = questions
-          .filter(x => x.room === r.id)
-          .indexOf(q);
-
+        const position = questions.filter(x => x.room === r.id).indexOf(q);
         openModal(r.labels[position],`
-          <p class="feedback correct">
-            ✓ 이곳의 문제는 이미 해결했습니다.
-          </p>
+          <p class="feedback correct">✓ 이곳의 문제는 이미 해결했습니다.</p>
           <h3>${esc(q.question)}</h3>
           ${solutionMarkup(q)}
-          <button id="backToRoom" class="primary">
-            교실로 돌아가기
-          </button>
+          <button id="backToRoom" class="primary">교실로 돌아가기</button>
         `);
-
-        $("backToRoom").addEventListener(
-          "click",closeModal,{once:true}
-        );
+        $("backToRoom").addEventListener("click",closeModal,{once:true});
         return;
       }
-
       openModal(practice ? "복습 문제" : r.name,`
         <div class="question-meta">
           <span class="pill">${esc(r.name)}</span>
           <span id="attemptLabel" class="small muted">
-            ${
-              practice
-                ? "복습 · 점수와 열쇠 변화 없음"
-                : `현재까지 제출 ${state.attempts[id] || 0}회`
-            }
+            ${practice
+              ? "복습 · 점수와 열쇠 변화 없음"
+              : `현재까지 제출 ${state.attempts[id] || 0}회`}
           </span>
         </div>
-
         <details class="concept">
           <summary>풀기 전 개념 카드</summary>
           <p>${esc(q.card)}</p>
         </details>
-
         <h3 class="question-text">${esc(q.question)}</h3>
-
-        ${
-          q.pedigree && q.type !== "person"
-            ? pedigreeMarkup(q.pedigree)
-            : ""
-        }
-
-        ${
-          q.type === "multi"
-            ? `<p class="instruction">
-                 해당하는 것을 모두 선택하세요.
-                 정답이 한 개일 수도 있습니다.
-               </p>`
-            : q.type === "person"
-              ? `<p class="instruction">
-                   가계도의 인물을 클릭하거나
-                   Tab·방향키로 선택하세요.
-                 </p>`
-              : ""
-        }
-
+        ${q.pedigree && q.type !== "person" ? pedigreeMarkup(q.pedigree) : ""}
+        ${q.type === "multi"
+          ? '<p class="instruction">해당하는 것을 모두 선택하세요. 정답이 한 개일 수도 있습니다.</p>'
+          : q.type === "person"
+            ? '<p class="instruction">가계도의 인물을 클릭하거나 Tab·방향키로 선택하세요.</p>'
+            : ""}
         <form id="answerForm">
           <fieldset id="answerFields" class="choices">
             <legend class="sr-only">답 선택</legend>
@@ -3239,86 +1857,58 @@
           <div id="hintArea"></div>
           <div id="feedbackArea" aria-live="polite"></div>
           <div class="form-actions">
-            <button id="submitAnswer"
-                    class="primary" type="submit">
-              정답 확인
-            </button>
+            <button id="submitAnswer" class="primary" type="submit">정답 확인</button>
             <button id="hintButton" type="button">
               힌트 보기${practice ? "" : " · 정답 점수 −20"}
             </button>
           </div>
         </form>
       `);
-
       ui.active = {id,practice,submissions:0};
-
       $("answerForm").addEventListener("submit",submitAnswer);
       $("hintButton").addEventListener("click",useHint);
-
-      if(state.hints[id]){
-        displayHint(q);
-      }
-
+      if(state.hints[id]) displayHint(q);
       sound("open");
     }
 
     function readAnswer(q){
-      const form = $("answerForm");
-      const data = new FormData(form);
-
+      const data = new FormData($("answerForm"));
       if(q.type === "punnett"){
         const a = [0,1,2,3].map(i => data.get(`cell${i}`));
         return a.every(Boolean) ? a : null;
       }
-
       if(q.type === "blanks"){
-        const a = q.slots.map((_,i) =>
-          data.get(`blank${i}`)
-        );
+        const a = q.slots.map((_,i) => data.get(`blank${i}`));
         return a.every(Boolean) ? a : null;
       }
-
       if(q.type === "cards"){
-        const a = q.slots.map((_,i) =>
-          data.get(`slot${i}`)
-        );
+        const a = q.slots.map((_,i) => data.get(`slot${i}`));
         return a.every(Boolean) ? a : null;
       }
-
-      if(q.type === "person"){
-        return data.get("person");
-      }
-
+      if(q.type === "person") return data.get("person");
       if(q.type === "multi"){
         const a = data.getAll("answer").map(Number);
         return a.length ? a : null;
       }
-
       const value = data.get("answer");
       return value === null ? null : Number(value);
     }
 
     function displayHint(q){
       $("hintArea").innerHTML = `
-        <p class="hint-box">
-          <strong>풀이 방향</strong><br>${esc(q.hint)}
-        </p>`;
-
+        <p class="hint-box"><strong>풀이 방향</strong><br>${esc(q.hint)}</p>`;
       $("hintButton").disabled = true;
       $("hintButton").textContent = "힌트 확인함";
     }
 
     function useHint(){
       if(ui.busy || !ui.active) return;
-
       const q = byId.get(ui.active.id);
-
       if(!ui.active.practice && !state.hints[q.id]){
         const next = copyState(state);
         next.hints[q.id] = true;
         commit(next);
       }
-
       displayHint(q);
       announce("힌트를 표시했습니다.");
     }
@@ -3327,40 +1917,30 @@
       const gcd = (a,b) => b ? gcd(b,a % b) : a;
       const g = gcd(n,d);
       const percent = Number((n / d * 100).toFixed(2));
-
       return `${n / g}/${d / g} (${percent}%)`;
     }
 
     function ratiosMarkup(q){
       if(!q.punnett) return "";
-
       const p = PUNNETTS[q.punnett];
       const answers = correctAnswer(q);
       const genotypes = {};
       const phenotypes = {};
-
       answers.forEach(g => {
         genotypes[g] = (genotypes[g] || 0) + 1;
         const ph = phenotype(g,p.model);
         phenotypes[ph] = (phenotypes[ph] || 0) + 1;
       });
-
-      const list = counts => Object.entries(counts).map(
-        ([label,n]) => `
-          <p>${esc(label)}:
-            <strong>${fraction(n,4)}</strong>
-          </p>`
-      ).join("");
-
+      const list = counts => Object.entries(counts).map(([label,n]) => `
+        <p>${esc(label)}: <strong>${fraction(n,4)}</strong></p>
+      `).join("");
       return `
         <div class="ratios">
           <section class="ratio-card">
-            <h3>유전자형 비율</h3>
-            ${list(genotypes)}
+            <h3>유전자형 비율</h3>${list(genotypes)}
           </section>
           <section class="ratio-card">
-            <h3>표현형 비율</h3>
-            ${list(phenotypes)}
+            <h3>표현형 비율</h3>${list(phenotypes)}
           </section>
         </div>
         <p class="small muted">${PROBABILITY_NOTE}</p>`;
@@ -3369,41 +1949,24 @@
     function solutionMarkup(q){
       return `
         <div class="answer-detail">
-          <p>
-            <strong>정답:</strong>
-            ${esc(answerLabel(q,correctAnswer(q)))}
-          </p>
-          <p>
-            <strong>풀이 과정:</strong>
-            ${esc(q.explanation)}
-          </p>
-          <p>
-            <strong>관련 개념:</strong>
-            ${esc(q.concept)}
-          </p>
+          <p><strong>정답:</strong> ${esc(answerLabel(q,correctAnswer(q)))}</p>
+          <p><strong>풀이 과정:</strong> ${esc(q.explanation)}</p>
+          <p><strong>관련 개념:</strong> ${esc(q.concept)}</p>
           ${ratiosMarkup(q)}
         </div>`;
     }
 
     function markPunnett(q,value){
       if(!q.punnett) return;
-
       const p = PUNNETTS[q.punnett];
       const answer = correctAnswer(q);
-
       document.querySelectorAll("[data-cell]").forEach(cell => {
         const i = Number(cell.dataset.cell);
         const correct = value[i] === answer[i];
-
-        cell.classList.add(
-          correct ? "cell-correct" : "cell-wrong"
-        );
-
+        cell.classList.add(correct ? "cell-correct" : "cell-wrong");
         cell.querySelector(".cell-note").textContent = correct
           ? "✓ 이 칸은 맞습니다."
-          : `✕ 수정 필요: 위의 ${
-              p.columns[i % 2]
-            }와 왼쪽의 ${
+          : `✕ 수정 필요: 위의 ${p.columns[i % 2]}와 왼쪽의 ${
               p.rows[Math.floor(i / 2)]
             }에서 하나씩 가져와 조합하세요.`;
       });
@@ -3411,13 +1974,10 @@
 
     async function submitAnswer(event){
       event.preventDefault();
-
       if(ui.busy || !ui.active) return;
-
       const active = ui.active;
       const q = byId.get(active.id);
       const value = readAnswer(q);
-
       if(value === null){
         $("feedbackArea").innerHTML = `
           <p class="hint-box">
@@ -3426,342 +1986,201 @@
           </p>`;
         return;
       }
-
       active.submissions++;
-
-      const result = applySubmission(
-        state,q,value,active.practice
-      );
-
+      const result = applySubmission(state,q,value,active.practice);
       commit(result.next);
-
-      if(active.practice && !$("resultScreen").hidden){
-        renderResults(false);
-      }
-
+      if(active.practice && !$("resultScreen").hidden) renderResults(false);
       $("answerFields").disabled = true;
       $("submitAnswer").hidden = true;
       markPunnett(q,value);
-
       if(!active.practice){
-        $("attemptLabel").textContent =
-          `제출 ${state.attempts[q.id]}회`;
+        $("attemptLabel").textContent = `제출 ${state.attempts[q.id]}회`;
       }
-
       if(!result.correct){
         sound("wrong");
-
         const count = active.practice
-          ? active.submissions
-          : state.attempts[q.id];
-
+          ? active.submissions : state.attempts[q.id];
         $("feedbackArea").innerHTML = `
           <section class="feedback wrong">
-            <h3>
-              ✕ ${
-                active.practice
-                  ? "한 번 더 생각해 보세요."
-                  : "아직 열쇠를 얻지 못했습니다."
-              }
-            </h3>
+            <h3>✕ ${active.practice
+              ? "한 번 더 생각해 보세요." : "아직 열쇠를 얻지 못했습니다."}</h3>
             <p>${esc(wrongReason(q,value))}</p>
-            <p class="small">
-              생각할 개념: ${esc(q.concept)}
-            </p>
-            ${
-              count >= 3
-                ? `<details>
-                    <summary>
-                      자세한 해설 확인하기 ·
-                      답은 직접 선택해야 합니다
-                    </summary>
-                    ${solutionMarkup(q)}
-                  </details>`
-                : ""
-            }
+            <p class="small">생각할 개념: ${esc(q.concept)}</p>
+            ${count >= 3 ? `
+              <details>
+                <summary>자세한 해설 확인하기 · 답은 직접 선택해야 합니다</summary>
+                ${solutionMarkup(q)}
+              </details>` : ""}
             <div class="actions">
-              <button id="retryAnswer" type="button">
-                다시 시도하기
-              </button>
+              <button id="retryAnswer" type="button">다시 시도하기</button>
             </div>
           </section>`;
-
         $("retryAnswer").addEventListener("click",() => {
           $("answerFields").disabled = false;
           $("submitAnswer").hidden = false;
           $("feedbackArea").innerHTML = "";
-
           document.querySelectorAll("[data-cell]").forEach(c => {
             c.classList.remove("cell-correct","cell-wrong");
             c.querySelector(".cell-note").textContent = "";
           });
-
-          $("answerFields").querySelector(
-            "input,select"
-          )?.focus();
+          $("answerFields").querySelector("input,select")?.focus();
         },{once:true});
-
         $("retryAnswer").focus();
         announce("아직 정답이 아닙니다. 다시 도전할 수 있습니다.");
         return;
       }
-
       $("hintButton").disabled = true;
       sound("correct");
 
-      /* 저장과 화면 갱신이 끝난 뒤 획득 연출을 실행합니다. */
+      /* 보상을 저장한 뒤 획득 애니메이션을 재생합니다. */
       if(result.awarded){
         markCompleted(q);
         ui.busy = true;
-
         $("modalClose").disabled = true;
         $("modal").setAttribute("aria-busy","true");
-
         $("feedbackArea").innerHTML = `
           <p class="feedback correct">
             ✓ 정답입니다! 획득한 열쇠를 보관하고 있습니다.
           </p>`;
-
         await flyKeys($("modalBody"),$("keyStore"),1);
-
         ui.busy = false;
         $("modalClose").disabled = false;
         $("modal").removeAttribute("aria-busy");
         sound("key");
       }
-
       $("feedbackArea").innerHTML = `
         <section class="feedback correct">
           <h3>✓ 정답입니다!</h3>
-          <p>${
-            active.practice
-              ? "복습 완료로 표시했습니다. 점수와 열쇠는 변하지 않습니다."
-              : "문을 열 수 있는 열쇠를 얻었습니다."
-          }</p>
+          <p>${active.practice
+            ? "복습 완료로 표시했습니다. 점수와 열쇠는 변하지 않습니다."
+            : "문을 열 수 있는 열쇠를 얻었습니다."}</p>
           ${solutionMarkup(q)}
           <div class="actions">
-            <button id="questionDone"
-                    type="button" class="primary">
-              ${
-                active.practice
-                  ? "복습 노트로"
-                  : "교실로 돌아가기"
-              }
+            <button id="questionDone" type="button" class="primary">
+              ${active.practice ? "복습 노트로" : "교실로 돌아가기"}
             </button>
           </div>
         </section>`;
-
       $("questionDone").addEventListener(
-        "click",
-        () => active.practice ? showNotes() : closeModal(),
-        {once:true}
+        "click",() => active.practice ? showNotes() : closeModal(),{once:true}
       );
-
       $("questionDone").focus();
-
-      announce(
-        active.practice
-          ? "복습 완료"
-          : "정답입니다. 열쇠를 획득했습니다."
-      );
+      announce(active.practice ? "복습 완료" : "정답입니다. 열쇠를 획득했습니다.");
     }
 
-    const pause = ms => new Promise(
-      resolve => setTimeout(resolve,ms)
-    );
+    const pause = ms => new Promise(resolve => setTimeout(resolve,ms));
 
     function reducedMotion(){
-      return window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
+      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     }
 
     async function flyKeys(from,to,count){
-      if(
-        reducedMotion() ||
-        !from ||
-        !to ||
-        !Element.prototype.animate
-      ){
-        return;
-      }
-
+      if(reducedMotion() || !from || !to || !Element.prototype.animate) return;
       const a = from.getBoundingClientRect();
       const b = to.getBoundingClientRect();
-
-      await Promise.all(
-        Array.from({length:count},async (_,i) => {
-          const el = document.createElement("span");
-          el.className = "fly-key";
-          el.innerHTML = icon("key");
-          el.style.left = `${a.left + a.width / 2 - 17}px`;
-          el.style.top = `${a.top + a.height / 2 - 17}px`;
-          document.body.append(el);
-
-          if($("modal").open && el.showPopover){
-            el.setAttribute("popover","manual");
-            el.showPopover();
-          }
-
-          const dx =
-            b.left + b.width / 2 - a.left - a.width / 2;
-          const dy =
-            b.top + b.height / 2 - a.top - a.height / 2;
-
-          try{
-            await el.animate(
-              [
-                {
-                  transform:"translate(0,0) scale(1)",
-                  opacity:1
-                },
-                {
-                  transform:`translate(${dx}px,${dy}px) scale(.55)`,
-                  opacity:.2
-                }
-              ],
-              {
-                duration:600,
-                delay:i * 70,
-                easing:"ease-in-out"
-              }
-            ).finished;
-          }catch(ignore){}
-
-          el.remove();
-        })
-      );
+      await Promise.all(Array.from({length:count},async (_,i) => {
+        const el = document.createElement("span");
+        el.className = "fly-key";
+        el.innerHTML = icon("key");
+        el.style.left = `${a.left + a.width / 2 - 17}px`;
+        el.style.top = `${a.top + a.height / 2 - 17}px`;
+        document.body.append(el);
+        if($("modal").open && el.showPopover){
+          el.setAttribute("popover","manual");
+          el.showPopover();
+        }
+        const dx = b.left + b.width / 2 - a.left - a.width / 2;
+        const dy = b.top + b.height / 2 - a.top - a.height / 2;
+        try{
+          await el.animate(
+            [
+              {transform:"translate(0,0) scale(1)",opacity:1},
+              {transform:`translate(${dx}px,${dy}px) scale(.55)`,opacity:.2}
+            ],
+            {duration:600,delay:i * 70,easing:"ease-in-out"}
+          ).finished;
+        }catch(ignore){}
+        el.remove();
+      }));
     }
 
     async function openDoor(){
       if(ui.busy || $("modal").open) return;
-
       const next = advanceDoor(state);
-
       if(!next){
         const r = roomForHUD();
-        const count = state.keys.filter(
-          k => k.room === r.id
-        ).length;
-
+        const count = state.keys.filter(k => k.room === r.id).length;
         openModal("문이 잠겨 있습니다",`
           <p>
             문을 열려면 열쇠가 더 필요합니다.
             교실에 남아 있는 유전 문제를 찾아보세요.
           </p>
-          <p class="pill">
-            ${icon("key")}${esc(r.key)} ${count}/5개
-          </p>
+          <p class="pill">${icon("key")}${esc(r.key)} ${count}/5개</p>
         `);
         return;
       }
-
       const atExit = state.currentRoom === "exit";
       const toHall = state.currentRoom === "final";
       const door = $("door");
-
       ui.busy = true;
       door.disabled = true;
       door.classList.add("unlocking");
-
-      announce(
-        toHall
-          ? "학교 출구로 이동합니다. 황금 열쇠는 최종 출구에서 사용합니다."
-          : "열쇠 다섯 개를 확인했습니다."
+      announce(toHall
+        ? "학교 출구로 이동합니다. 황금 열쇠는 최종 출구에서 사용합니다."
+        : "열쇠 다섯 개를 확인했습니다."
       );
-
-      if(!toHall){
-        await flyKeys($("keyStore"),door,5);
-      }
-
+      if(!toHall) await flyKeys($("keyStore"),door,5);
       commit(next);
       sound("unlock");
-
-      if(!reducedMotion()){
-        await pause(180);
-      }
-
+      if(!reducedMotion()) await pause(180);
       door.classList.add("is-open");
       sound("door");
-
-      if(!reducedMotion()){
-        await pause(450);
-      }
-
+      if(!reducedMotion()) await pause(450);
       if(atExit){
         const flash = document.createElement("div");
         flash.className = "flash";
         document.body.append(flash);
-
         sound("finish");
         renderResults();
-
         await pause(reducedMotion() ? 0 : 700);
         flash.remove();
       }else{
         $("roomStage").classList.add("fading");
-
-        if(!reducedMotion()){
-          await pause(180);
-        }
-
+        if(!reducedMotion()) await pause(180);
         enterGame();
         $("roomStage").classList.remove("fading");
       }
-
       ui.busy = false;
     }
 
     function statsFor(room=null){
-      const qs = room
-        ? questions.filter(q => q.room === room)
-        : questions;
-
+      const qs = room ? questions.filter(q => q.room === room) : questions;
       const submissions = qs.reduce(
-        (n,q) => n + (state.attempts[q.id] || 0),
-        0
+        (n,q) => n + (state.attempts[q.id] || 0),0
       );
-
       const correct = qs.filter(q =>
         state.completedQuestions.includes(q.id)
       ).length;
-
       return {
-        correct,
-        submissions,
-        rate:submissions
-          ? Math.round(correct / submissions * 100)
-          : 0
+        correct,submissions,
+        rate:submissions ? Math.round(correct / submissions * 100) : 0
       };
     }
 
     function renderResults(focus=true){
       showScreen("results");
-
       const overall = statsFor();
-      const units = ROOMS.map(r => ({
-        ...r,
-        ...statsFor(r.id)
-      }));
-
+      const units = ROOMS.map(r => ({...r,...statsFor(r.id)}));
       const best = Math.max(...units.map(u => u.rate));
-
       const needs = units.filter(u =>
-        u.rate < 80 ||
-        state.reviewNotes.some(n =>
-          byId.get(n.questionId).room === u.id &&
-          !n.reviewComplete
+        u.rate < 80 || state.reviewNotes.some(n =>
+          byId.get(n.questionId).room === u.id && !n.reviewComplete
         )
       );
-
-      const rating = overall.rate >= 90
-        ? "완벽한 탈출"
-        : overall.rate >= 80
-          ? "뛰어난 탈출"
-          : overall.rate >= 70
-            ? "성공적인 탈출"
-            : "탈출 성공—복습 권장";
-
+      const rating = overall.rate >= 90 ? "완벽한 탈출"
+        : overall.rate >= 80 ? "뛰어난 탈출"
+        : overall.rate >= 70 ? "성공적인 탈출"
+        : "탈출 성공—복습 권장";
       $("resultScreen").innerHTML = `
         <div class="result">
           <p class="eyebrow">오늘의 학습 결과</p>
@@ -3773,136 +2192,80 @@
             다른 사람과 비교한 순위가 아니라,
             나의 학습을 돌아보기 위한 결과입니다.
           </p>
-
           <div class="result-numbers">
-            <div>
-              최종 점수
-              <strong>${state.score.toLocaleString()}점</strong>
-            </div>
-            <div>
-              전체 정답률
-              <strong>${overall.rate}%</strong>
-            </div>
-            <div>
-              획득한 열쇠
-              <strong>${state.keys.length}/25개</strong>
-            </div>
-            <div>
-              사용한 힌트
-              <strong>${
-                Object.values(state.hints).filter(Boolean).length
-              }회</strong>
-            </div>
+            <div>최종 점수<strong>${state.score.toLocaleString()}점</strong></div>
+            <div>전체 정답률<strong>${overall.rate}%</strong></div>
+            <div>획득한 열쇠<strong>${state.keys.length}/25개</strong></div>
+            <div>사용한 힌트<strong>${
+              Object.values(state.hints).filter(Boolean).length
+            }회</strong></div>
           </div>
-
           <p class="small muted">
             정답률 = 본 게임 정답 제출 수 ÷ 전체 유효 제출 수.
             복습 제출과 빈 답 제출은 통계에 포함하지 않습니다.
             ${overall.correct}/${overall.submissions}회
           </p>
-
           <div class="unit-result">
             ${units.map(u => `
               <div>
                 <span>${u.name}</span>
-                <strong>
-                  ${u.rate}%
+                <strong>${u.rate}%
                   <small>(${u.correct}/${u.submissions}회)</small>
                 </strong>
               </div>
             `).join("")}
           </div>
-
           <p>
             <strong>가장 높은 정답률:</strong>
-            ${
-              units.filter(u => u.rate === best)
-                .map(u => u.name).join(", ")
-            }
+            ${units.filter(u => u.rate === best).map(u => u.name).join(", ")}
           </p>
           <p>
             <strong>추가 복습이 필요한 단원:</strong>
-            ${
-              needs.length
-                ? needs.map(u => u.name).join(", ")
-                : "없음 · 배운 개념을 다시 설명해 보세요."
-            }
+            ${needs.length ? needs.map(u => u.name).join(", ")
+              : "없음 · 배운 개념을 다시 설명해 보세요."}
           </p>
-
           <div class="actions">
-            <button data-action="notes" class="primary">
-              틀린 문제 다시 풀기
-            </button>
-            <button data-action="restart">
-              처음부터 다시 시작하기
-            </button>
+            <button data-action="notes" class="primary">틀린 문제 다시 풀기</button>
+            <button data-action="restart">처음부터 다시 시작하기</button>
             <button data-action="home">시작 화면</button>
           </div>
         </div>`;
-
-      if(focus){
-        $("resultHeading").focus();
-      }
+      if(focus) $("resultHeading").focus();
     }
 
     function showNotes(){
       const notes = state.reviewNotes;
-
       openModal("복습 노트",`
         <p class="muted">
           틀린 문제를 모았습니다.
           복습은 본 게임의 점수·열쇠·정답률에 영향을 주지 않습니다.
           아직 해결하지 않은 원래 문제는 교실에서 풀어 주세요.
         </p>
-        ${
-          notes.length
-            ? notes.map(n => {
-                const q = byId.get(n.questionId);
-
-                return `
-                  <article class="review-card">
-                    <span class="pill">${
-                      n.reviewComplete
-                        ? "✓ 복습 완료"
-                        : "복습 필요"
-                    }</span>
-                    <h3>${esc(q.question)}</h3>
-                    <p>
-                      <strong>내가 선택한 답:</strong>
-                      ${esc(answerLabel(q,n.answer))}
-                    </p>
-                    <p>
-                      <strong>오답 이유:</strong>
-                      ${esc(n.reason)}
-                    </p>
-                    <details>
-                      <summary>정답과 풀이 확인</summary>
-                      ${
-                        q.pedigree
-                          ? pedigreeMarkup(q.pedigree)
-                          : ""
-                      }
-                      ${solutionMarkup(q)}
-                    </details>
-                    <button data-practice="${q.id}"
-                            class="primary">
-                      다시 풀기
-                    </button>
-                  </article>`;
-              }).join("")
-            : `<p class="concept">
-                아직 틀린 문제가 없습니다.
-                교실의 자료를 차근차근 조사해 보세요.
-              </p>`
-        }
+        ${notes.length ? notes.map(n => {
+          const q = byId.get(n.questionId);
+          return `
+            <article class="review-card">
+              <span class="pill">${n.reviewComplete ? "✓ 복습 완료" : "복습 필요"}</span>
+              <h3>${esc(q.question)}</h3>
+              <p><strong>내가 선택한 답:</strong> ${esc(answerLabel(q,n.answer))}</p>
+              <p><strong>오답 이유:</strong> ${esc(n.reason)}</p>
+              <details>
+                <summary>정답과 풀이 확인</summary>
+                ${q.pedigree ? pedigreeMarkup(q.pedigree) : ""}
+                ${solutionMarkup(q)}
+              </details>
+              <button data-practice="${q.id}" class="primary">다시 풀기</button>
+            </article>`;
+        }).join("") : `
+          <p class="concept">
+            아직 틀린 문제가 없습니다. 교실의 자료를 차근차근 조사해 보세요.
+          </p>`}
       `);
     }
 
     function showMenu(){
       openModal("활동 메뉴",`
-        <p class="muted">
-          문제를 제출하거나 힌트를 확인할 때 자동으로 저장됩니다.
-        </p>
+        <p class="muted">문제를 제출하거나 힌트를 확인할 때 자동으로 저장됩니다.</p>
         <div class="stack">
           <button data-action="save">지금 저장하기</button>
           <button data-action="notes">복습 노트</button>
@@ -3910,9 +2273,7 @@
           <button data-action="learn">학습 내용</button>
           <button data-action="home">시작 화면으로</button>
           <button data-action="restart">처음부터 다시 시작</button>
-          <button data-action="delete" class="danger">
-            이 버전의 저장 기록 삭제
-          </button>
+          <button data-action="delete" class="danger">진행 기록 삭제</button>
         </div>
       `);
     }
@@ -3920,41 +2281,14 @@
     function showHelp(){
       openModal("게임 방법",`
         <ul>
-          <li>
-            캐릭터를 움직이지 않고 교실의 사물을 직접 조사합니다.
-          </li>
-          <li>
-            ? 표시가 있는 다섯 자료를 클릭하거나 터치하세요.
-          </li>
-          <li>
-            키보드에서는 Tab으로 장소를 고르고
-            Enter 또는 Space로 엽니다.
-          </li>
-          <li>
-            객관식·카드는 방향키로 선택하고,
-            복수 정답은 Space로 선택합니다.
-          </li>
-          <li>
-            한 문제를 해결하면 열쇠 한 개를 얻습니다.
-            다섯 개를 모아 문을 여세요.
-          </li>
-          <li>
-            힌트는 문제당 한 번,
-            해당 문제의 정답 점수에서 20점 차감합니다.
-          </li>
-          <li>
-            틀린 문제는 제한 없이 재도전하며
-            복습 노트에 저장됩니다.
-          </li>
-          <li>
-            Esc 또는 닫기로 문제를 중단해도
-            완료 처리되지 않습니다.
-          </li>
-          <li>
-            이 버전은 사진·이미지 파일·외부 서버 없이 실행됩니다.
-            로드된 페이지를 닫지 않으면 인터넷이 끊겨도
-            계속 플레이할 수 있습니다.
-          </li>
+          <li>교실의 사물을 선택해 문제를 풉니다.</li>
+          <li>? 표시가 있는 다섯 자료를 클릭하거나 터치하세요.</li>
+          <li>키보드에서는 Tab으로 장소를 고르고 Enter 또는 Space로 엽니다.</li>
+          <li>객관식·카드는 방향키로 선택하고, 복수 정답은 Space로 선택합니다.</li>
+          <li>한 문제를 해결하면 열쇠 한 개를 얻습니다. 다섯 개를 모아 문을 여세요.</li>
+          <li>힌트는 문제당 한 번, 해당 문제의 정답 점수에서 20점 차감합니다.</li>
+          <li>틀린 문제는 제한 없이 재도전하며 복습 노트에 저장됩니다.</li>
+          <li>Esc 또는 닫기로 문제를 중단해도 완료 처리되지 않습니다.</li>
         </ul>
         <details class="concept">
           <summary>점수 기준</summary>
@@ -3962,8 +2296,7 @@
             첫 시도 100점 / 두 번째 70점 / 세 번째 이후 40점.
             힌트는 한 문제에서 20점 한 번 감점.
             3문제 연속 첫 시도 정답마다 50점,
-            교실 완료마다 200점,
-            최종 출구 개방 500점입니다.
+            교실 완료마다 200점, 최종 출구 개방 500점입니다.
             복습에는 점수를 주지 않습니다.
           </p>
         </details>
@@ -3974,20 +2307,14 @@
       openModal("학습 내용과 모형의 범위",`
         <div class="stack">
           ${ROOMS.map((r,i) => `
-            <section>
-              <h3>${i + 1}. ${r.name}</h3>
-              <p>${r.goal}</p>
-            </section>
+            <section><h3>${i + 1}. ${r.name}</h3><p>${r.goal}</p></section>
           `).join("")}
-
           <section class="concept">
             <h3>기억할 점</h3>
             <p>
               우성·열성은 강약이나 우열이 아닙니다.
-              열성 대립유전자는 표현형에 드러나지 않아도
-              전달될 수 있습니다.
-              사람의 키·피부색·지능·성격 등은
-              단순한 단일 유전자 사례로 다루지 않습니다.
+              열성 대립유전자는 표현형에 드러나지 않아도 전달될 수 있습니다.
+              사람의 키·피부색·지능·성격 등은 단순한 단일 유전자 사례로 다루지 않습니다.
             </p>
             <p>
               ABO는 일반적 학교 모형이며 드문 변이 등은 생략합니다.
@@ -3995,14 +2322,12 @@
             </p>
             <p>
               성염색체는 일반적 XX/XY 모형으로 단순화했습니다.
-              성염색체만으로 개인의 모든 생물학적 특성을
-              설명하지 않으며,
+              성염색체만으로 개인의 모든 생물학적 특성을 설명하지 않으며,
               유전적 상태를 가치와 연결하지 않습니다.
             </p>
             <p>${MODEL_NOTE}</p>
             <p>${PROBABILITY_NOTE}</p>
           </section>
-
           <section>
             <h3>개념 참고 자료</h3>
             <ul>
@@ -4033,7 +2358,6 @@
     function toast(message){
       $("toast").textContent = message;
       $("toast").hidden = false;
-
       clearTimeout(ui.toastTimer);
       ui.toastTimer = setTimeout(() => {
         $("toast").hidden = true;
@@ -4044,64 +2368,34 @@
       $("announcer").textContent = message;
     }
 
-    /* 사용자 조작 이후에만 효과음 장치를 활성화합니다. */
     function unlockAudio(){
       if(ui.audioReady || !state.settings.soundEnabled) return;
-
       try{
-        const Audio = window.AudioContext ||
-          window.webkitAudioContext;
-
+        const Audio = window.AudioContext || window.webkitAudioContext;
         if(!Audio) return;
-
         ui.audio = ui.audio || new Audio();
         const promise = ui.audio.resume();
-
-        if(promise?.catch){
-          promise.catch(() => {});
-        }
-
+        if(promise?.catch) promise.catch(() => {});
         ui.audioReady = true;
       }catch(ignore){}
     }
 
     function sound(name){
-      if(
-        !state.settings.soundEnabled ||
-        !ui.audioReady ||
-        !ui.audio
-      ){
-        return;
-      }
-
+      if(!state.settings.soundEnabled || !ui.audioReady || !ui.audio) return;
       const notes = {
-        button:[420],
-        open:[440,520],
-        correct:[520,660],
-        wrong:[220,190],
-        key:[660,820],
-        unlock:[380,520],
-        door:[300,370],
-        finish:[520,660,820]
+        button:[420],open:[440,520],correct:[520,660],wrong:[220,190],
+        key:[660,820],unlock:[380,520],door:[300,370],finish:[520,660,820]
       }[name] || [420];
-
       try{
         notes.forEach((frequency,i) => {
           const start = ui.audio.currentTime + i * .085;
           const osc = ui.audio.createOscillator();
           const gain = ui.audio.createGain();
-
           osc.type = "sine";
           osc.frequency.value = frequency;
-
           gain.gain.setValueAtTime(.0001,start);
-          gain.gain.exponentialRampToValueAtTime(
-            .025,start + .012
-          );
-          gain.gain.exponentialRampToValueAtTime(
-            .0001,start + .11
-          );
-
+          gain.gain.exponentialRampToValueAtTime(.025,start + .012);
+          gain.gain.exponentialRampToValueAtTime(.0001,start + .11);
           osc.connect(gain);
           gain.connect(ui.audio.destination);
           osc.start(start);
@@ -4112,18 +2406,14 @@
 
     function handleAction(action){
       if(ui.busy) return;
-
       if(action === "sound"){
         const next = copyState(state);
-        next.settings.soundEnabled =
-          !next.settings.soundEnabled;
-
+        next.settings.soundEnabled = !next.settings.soundEnabled;
         commit(next);
         unlockAudio();
         sound("button");
         return;
       }
-
       if(action === "help"){
         showHelp();
       }else if(action === "learn"){
@@ -4135,39 +2425,30 @@
       }else if(action === "restart"){
         startNew();
       }else if(action === "save"){
-        if(persist()){
-          toast("현재 진행 상황을 저장했습니다.");
-        }
+        if(persist()) toast("현재 진행 상황을 저장했습니다.");
       }else if(action === "home"){
-        if($("modal").open){
-          closeModal();
-        }
-
+        if($("modal").open) closeModal();
         showScreen("start");
         updateStart();
         $("startButton").focus();
       }else if(action === "delete"){
         confirmAction(
-          "저장 기록 삭제",
-          "이 버전의 진행 기록과 복습 노트를 지울까요? 이전 버전의 별도 기록은 건드리지 않습니다.",
+          "진행 기록 삭제",
+          "진행 기록과 복습 노트를 삭제할까요?",
           () => {
             const settings = {...state.settings};
             state = derive(initialState());
             state.settings = settings;
-
             try{
               localStorage.removeItem(SAVE_KEY);
             }catch(ignore){}
-
             hasSave = false;
             loadNotice = "";
             $("startNotice").hidden = true;
-
             showScreen("start");
             updateStart();
             updateHUD();
-
-            toast("이 버전의 저장 기록을 삭제했습니다.");
+            toast("진행 기록을 삭제했습니다.");
           }
         );
       }
@@ -4175,60 +2456,39 @@
 
     function initialize(){
       const r = ROOMS[0];
-
       $("startRoom").innerHTML = `
         <div aria-hidden="true">
           ${decoration(r)}
-          ${
-            questions.filter(q => q.room === r.id)
-              .map((q,i) => activityMarkup(r,q,i,true))
-              .join("")
-          }
+          ${questions.filter(q => q.room === r.id)
+            .map((q,i) => activityMarkup(r,q,i,true)).join("")}
         </div>`;
-
       updateStart();
       updateHUD();
-
-      if(hasSave){
-        persist();
-      }
+      if(hasSave) persist();
 
       $("startButton").addEventListener("click",startNew);
       $("continueButton").addEventListener("click",enterGame);
       $("modalClose").addEventListener("click",closeModal);
-
       $("modal").addEventListener("cancel",event => {
         event.preventDefault();
         closeModal();
       });
 
-      /* 기본 dialog 동작에 더해 키보드 초점을 내부에 유지합니다. */
       $("modal").addEventListener("keydown",event => {
         if(event.key !== "Tab") return;
-
-        const items = [
-          ...$("modal").querySelectorAll(
-            "button:not(:disabled)," +
-            "input:not(:disabled)," +
-            "select:not(:disabled),summary,a[href]"
-          )
-        ].filter(el => el.getClientRects().length);
-
+        const items = [...$("modal").querySelectorAll(
+          "button:not(:disabled),input:not(:disabled),select:not(:disabled),summary,a[href]"
+        )].filter(el => el.getClientRects().length);
         if(!items.length){
           event.preventDefault();
           return;
         }
-
         const first = items[0];
         const last = items[items.length - 1];
-
         if(event.shiftKey && document.activeElement === first){
           event.preventDefault();
           last.focus();
-        }else if(
-          !event.shiftKey &&
-          document.activeElement === last
-        ){
+        }else if(!event.shiftKey && document.activeElement === last){
           event.preventDefault();
           first.focus();
         }
@@ -4237,13 +2497,8 @@
       document.addEventListener("click",event => {
         const target = event.target.closest("button");
         if(!target) return;
-
         unlockAudio();
-
-        if(!ui.busy){
-          sound("button");
-        }
-
+        if(!ui.busy) sound("button");
         if(target.dataset.question){
           showQuestion(target.dataset.question);
         }else if(target.hasAttribute("data-door")){
@@ -4255,26 +2510,15 @@
         }
       });
 
-      document.addEventListener(
-        "pointerdown",unlockAudio,{passive:true}
-      );
-
+      document.addEventListener("pointerdown",unlockAudio,{passive:true});
       document.addEventListener("keydown",event => {
-        if(event.key === "Enter" || event.key === " "){
-          unlockAudio();
-        }
+        if(event.key === "Enter" || event.key === " ") unlockAudio();
       });
-
       window.addEventListener("pagehide",() => {
-        if(state.started){
-          persist();
-        }
+        if(state.started) persist();
       });
-
       document.addEventListener("visibilitychange",() => {
-        if(document.hidden && state.started){
-          persist();
-        }
+        if(document.hidden && state.started) persist();
       });
     }
 
